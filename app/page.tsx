@@ -14,7 +14,7 @@ const [style,Y]=useState(0); const [compare,Q]=useState(false); const [catalog,K
 const [tab,T]=useState(0),[step,S]=useState(-1),[goal,G]=useState(1),[people,P]=useState(3),[budget,B]=useState(6),[saved,F]=useState<string[]>([]),[selected,D]=useState(""),[finish,C]=useState(0),[ready,R]=useState(false),[layer,L]=useState(0);
 const rates=[47500,64500,94500];
 useEffect(()=>{try{const v=JSON.parse(localStorage.getItem("novitsky-v1")||"{}");G(v.goal??1);P(v.people??3);B(v.budget??6);F(v.saved??[]);D(v.selected??"");C(v.finish??0);A(v.customArea??0);Y(v.style??0);S(v.step??-1)}catch{}R(true)},[]);
-useEffect(()=>{if(ready)try{localStorage.setItem("novitsky-v1",JSON.stringify({goal,people,budget,saved,selected,finish,step,customArea,style}))}catch{}},[ready,goal,people,budget,saved,selected,finish,step,customArea,style,variant]);
+useEffect(()=>{if(ready)try{localStorage.setItem("novitsky-v1",JSON.stringify({goal,people,budget,saved,selected,finish,step,customArea,style}))}catch{}},[ready,goal,people,budget,saved,selected,finish,step,customArea,style]);
 const suggestedArea=Math.round(([50,85,105,45][goal]+Math.max(0,people-2)*8)/5)*5; const area=customArea||suggestedArea; const bedrooms=Math.max(1,Math.ceil(people/2)); const chosen=projects.find(p=>p.id===selected);
 const ranked=[...projects].sort((a,b)=>score(a)-score(b));function score(p:typeof projects[number]){return Math.max(0,Math.ceil(people/2)-p.bedrooms)*100+Math.max(0,p.area*rates[finish]/1e6-budget)*20+Math.abs(p.area-([50,85,105,45][goal]+Math.max(0,people-2)*8))/10}
 const go=(n:number)=>{T(n);window.scrollTo(0,0)};
