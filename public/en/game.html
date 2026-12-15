@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2522">
+<title>Room for everyone · Puzzle Nowitsky</title>
+<meta name="description" content="Arrange a deck, keep the garden path open and stay on budget. Three puzzles from country life.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nowitsky73.ru/en/game.html">
+<link rel="alternate" hreflang="ru" href="https://nowitsky73.ru/game.html">
+<link rel="alternate" hreflang="en" href="https://nowitsky73.ru/en/game.html">
+<link rel="preload" href="/media/onest-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/play6.css">
+</head>
+<body>
+<header>
+ <a href="./" class="brand"><img src="/media/logo-light.svg" width="28" height="34" alt="">Nowitsky</a>
+ <div id="title">Room for everyone</div>
+ <nav aria-label="Navigation">
+ <button id="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12.6 12 14m0 3v.1"/></svg><span>How to play</span></button>
+ <a class="exit" href="./" aria-label="Exit puzzle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+ </nav>
+</header>
+<main>
+ <section class="playmat" aria-labelledby="levelName">
+  <div class="mission">
+   <div class="between">
+    <div id="round"></div>
+    <div id="chapters" role="group" aria-label="Choose a challenge"></div>
+   </div>
+   <h1 id="levelName"></h1>
+   <div id="goal"></div>
+  </div>
+  <div class="stage">
+    <svg id="deck" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Deck. Use arrow keys to position the piece. Enter to place." tabindex="0" aria-describedby="status"></svg>
+  </div>
+  <div class="tools">
+    <button id="turn" aria-keyshortcuts="R"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7V2m0 5h-5m5 0a9 9 0 1 0 .7 8"/></svg><span>Rotate</span></button>
+    <button id="undo" aria-keyshortcuts="Control+z Meta+z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg><span>Undo</span></button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V2m0 5h5m-5 0a9 9 0 1 1-.7 8M12 7v5l3 2"/></svg><span>Reset</span></button>
+    <button id="hint" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8Zm1 4h4M12 17v-5m-2-2 2 2 2-2"/></svg><span>Hint</span></button>
+  </div>
+ </section>
+ <section class="panel" aria-label="Deck planner">
+  <div class="between hd">
+   <h2>Deck</h2>
+   <div class="sizes" role="group" aria-label="Deck size">
+    <button id="short">5 × 3 m</button><button id="long">7 × 3 m</button>
+   </div>
+  </div>
+  <div class="between figures"><strong id="sum"></strong><span id="budget"></span></div>
+  <div class="checks" aria-live="polite"><span id="path"></span><span id="count"></span></div>
+  <div id="status" role="status"></div>
+  <div id="pieces" role="group" aria-label="Furniture and plants"></div>
+  <div id="done" hidden>
+   <h2 tabindex="-1" id="praise"></h2>
+   <p id="lesson"></p>
+   <button id="next"></button>
+   <button id="keep">Add to My home</button>
+  </div>
+  <p class="small">Deck estimate with a new home, excluding furniture. This illustrative layout needs a site review.</p>
+ </section>
+</main>
+<dialog id="guide" aria-labelledby="how">
+ <div class="between"><h2 id="how">How to play</h2><button class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <p>Fit every piece within the deck budget. Keep a path two squares wide from kitchen to garden. Each square represents half a metre.</p>
+ <p>Pick an item and tap a free spot, or drag to place it. Rotate or move items already on the deck. The dotted line traces the path. Hint shows one possible layout.</p>
+ <p>Use Tab to focus the deck. Move with the arrow keys, place with Enter, rotate with R. Undo with Ctrl+Z or ⌘Z.</p>
+ <p>Add to My home saves the deck area and challenge name to your draft. It does not send an enquiry.</p>
+ <button id="resume">Back to the game</button>
+</dialog>
+<noscript>Enable JavaScript to play.</noscript>
+<script src="/assets/js/calc.js"></script><script src="/home6.js"></script><script src="/layout6.js"></script><script src="/play6.js"></script>
+</body></html>

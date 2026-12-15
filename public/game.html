@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2522">
+<title>Место для всех · Игра мастерской «Новицкий»</title>
+<meta name="description" content="Расставьте мебель на террасе, оставьте путь из кухни в сад и уложитесь в бюджет. Три головоломки о загородной жизни.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nowitsky73.ru/game.html">
+<link rel="alternate" hreflang="ru" href="https://nowitsky73.ru/game.html">
+<link rel="alternate" hreflang="en" href="https://nowitsky73.ru/en/game.html">
+<link rel="preload" href="/media/onest-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/play6.css">
+</head>
+<body>
+<header>
+ <a href="./" class="brand"><img src="/media/logo-light.svg" width="28" height="34" alt="">Новицкий</a>
+ <div id="title">Место для всех</div>
+ <nav aria-label="Навигация">
+ <button id="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12.6 12 14m0 3v.1"/></svg><span>Как играть</span></button>
+ <a class="exit" href="./" aria-label="Выйти из игры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+ </nav>
+</header>
+<main>
+ <section class="playmat" aria-labelledby="levelName">
+  <div class="mission">
+   <div class="between">
+    <div id="round"></div>
+    <div id="chapters" role="group" aria-label="Выбрать задачу"></div>
+   </div>
+   <h1 id="levelName"></h1>
+   <div id="goal"></div>
+  </div>
+  <div class="stage">
+    <svg id="deck" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Терраса. Стрелками перемещайте эскиз. Enter ставит предмет." tabindex="0" aria-describedby="status"></svg>
+  </div>
+  <div class="tools">
+    <button id="turn" aria-keyshortcuts="R"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7V2m0 5h-5m5 0a9 9 0 1 0 .7 8"/></svg><span>Повернуть</span></button>
+    <button id="undo" aria-keyshortcuts="Control+z Meta+z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg><span>Назад</span></button>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V2m0 5h5m-5 0a9 9 0 1 1-.7 8M12 7v5l3 2"/></svg><span>Сначала</span></button>
+    <button id="hint" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8Zm1 4h4M12 17v-5m-2-2 2 2 2-2"/></svg><span>Подсказка</span></button>
+  </div>
+ </section>
+ <section class="panel" aria-label="План террасы">
+  <div class="between hd">
+   <h2>Терраса</h2>
+   <div class="sizes" role="group" aria-label="Размер террасы">
+    <button id="short">5 × 3 м</button><button id="long">7 × 3 м</button>
+   </div>
+  </div>
+  <div class="between figures"><strong id="sum"></strong><span id="budget"></span></div>
+  <div class="checks" aria-live="polite"><span id="path"></span><span id="count"></span></div>
+  <div id="status" role="status"></div>
+  <div id="pieces" role="group" aria-label="Мебель и растения"></div>
+  <div id="done" hidden>
+   <h2 tabindex="-1" id="praise"></h2>
+   <p id="lesson"></p>
+   <button id="next"></button>
+   <button id="keep">В мой дом</button>
+  </div>
+  <p class="small">Цена террасы в составе нового дома, без мебели. Игровой эскиз требует проверки на участке.</p>
+ </section>
+</main>
+<dialog id="guide" aria-labelledby="how">
+ <div class="between"><h2 id="how">Как играть</h2><button class="x" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <p>Поставьте все предметы и уложитесь в бюджет террасы. Между кухней и садом нужен свободный путь шириной в две клетки. Одна клетка на плане — полметра.</p>
+ <p>Выберите предмет и нажмите на свободное место. Можно перетаскивать мебель, поворачивать её или выбрать установленный предмет и переставить. Пунктир покажет проход. Подсказка откроет один из вариантов расстановки.</p>
+ <p>С клавиатуры выберите предмет и перейдите на поле клавишей Tab. Перемещайте его стрелками, ставьте клавишей Enter, поворачивайте клавишей R. Отмена хода — Ctrl+Z или ⌘Z.</p>
+ <p>«В мой дом» перенесёт площадь террасы и название задачи в ваш черновик. Форма заявки при этом не отправляется.</p>
+ <button id="resume">К игре</button>
+</dialog>
+<noscript>Для игры нужен JavaScript.</noscript>
+<script src="/assets/js/calc.js"></script><script src="/home6.js"></script><script src="/layout6.js"></script><script src="/play6.js"></script>
+</body></html>

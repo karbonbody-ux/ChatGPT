@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202420">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>История дома · Новицкий</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/passport6.css">
+</head>
+<body>
+<header><div class="wrap">
+<a href="./" class="mark"><img src="/media/logo-light.svg" width="30" height="36" alt="">Новицкий</a>
+<a href="account.html" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6.5 8-6.5s8 2.5 8 6.5"/></svg>Личный кабинет</a>
+</div></header>
+<main class="wrap">
+<section class="cover">
+<div class="cover-head"><div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="recordScope">Личный журнал</span></div>
+<h1>История дома</h1>
+<p id="plan" hidden></p><small id="estimate" hidden></small></div>
+<div class="swatch">
+<div class="plate" id="plate" hidden>
+<div><small>KARBON ID</small><code id="houseCode"></code></div>
+<button type="button" id="copyCode" aria-label="Копировать KARBON ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg></button>
+<span role="status" id="copied" hidden></span>
+</div>
+</div>
+</section>
+<noscript>Для записей необходимо включить JavaScript.</noscript>
+<div class="toolbar">
+<div class="stats">
+<div><span>Записи</span><strong id="count">0</strong></div>
+<div><span>Фото</span><strong id="pics">0</strong></div>
+<div><span>Оплачено по записям</span><strong id="spent">0 ₽</strong></div>
+</div>
+<div class="actions"><button id="archive" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v12H4ZM2 4h20v5H2ZM10 13h4"/></svg>Копия и печать</button>
+<button id="add" class="solid" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Новая запись</button></div>
+</div>
+<div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3"/></svg><div><p id="visibility" role="status">Открываем историю дома…</p>
+<a id="join" href="account.html" hidden>Личный кабинет</a>
+<button type="button" class="inline" id="localImport" hidden>Выбрать записи из этого браузера</button>
+</div></div>
+<p id="warning" class="alert" role="alert" hidden></p>
+<p id="notice" role="status" hidden></p>
+<section class="transfer" aria-labelledby="transferHeading">
+<details id="handover">
+<summary>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v13H3zM3 8V4h7l3 4M9 13h6"/></svg>
+<span id="transferHeading">История для следующего владельца</span>
+<span id="completeness" role="status"></span>
+<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+<div class="handover-body">
+<p>Отметки показывают, где уже есть записи. Заполните недостающие разделы или проверьте историю работ перед передачей дома.</p>
+<ul id="checklist"></ul>
+<div class="transfer-end"><p>В сводке по умолчанию только разделы, даты и сроки гарантий. Заголовки, заметки, фотографии, смета и платежи останутся в личном журнале.</p>
+<button class="solid" type="button" id="summaryShow" disabled>Посмотреть сводку</button></div>
+<small id="needEntry">Для сводки добавьте хотя бы одну запись о доме, кроме платежей.</small>
+</div>
+</details>
+<nav aria-label="О доме"><a href="./#my-home">Мой дом</a><a href="./#care">Обслуживание дома</a><a href="./#ownership">Стоимость владения</a></nav>
+</section>
+<section class="timeline" id="history">
+<h2>Записи по датам</h2>
+<div class="filter" id="filter" role="group" aria-label="Тип записи"></div>
+<div class="empty" id="empty" hidden>
+<div class="emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg></div>
+<div><h3>Пока стены открыты</h3>
+<p>Сфотографируйте скрытые работы. Подпишите комнату и стену, чтобы потом найти нужный снимок.</p></div>
+<button id="start" type="button">Записать этап</button>
+</div>
+<div id="entries"></div>
+<p id="noMatch" hidden>В этой категории пока нет записей.</p>
+</section>
+</main>
+<section class="wrap" id="handoverView" hidden aria-labelledby="summaryTitle">
+<div class="summary-controls">
+<button id="summaryReturn" type="button">В журнал</button>
+<button id="summaryPrint" class="solid" type="button">Распечатать сводку или сохранить PDF</button>
+</div>
+<p class="summary-hint">Проверьте сводку перед печатью. Личные записи в неё не входят.</p>
+<label id="showHouseCode" hidden><input type="checkbox" id="includeCode">Показать KARBON ID в этой сводке</label>
+<div class="sheet">
+<div class="sheet-top"><strong>Новицкий</strong><time id="madeOn"></time></div>
+<div id="summaryCode" hidden></div>
+<h1 id="summaryTitle" tabindex="-1">История для следующего владельца</h1>
+<p>Сводка из личного журнала владельца. Она не заменяет акты работ, документы на дом и гарантийные талоны.</p>
+<div id="summaryLines"></div>
+</div>
+</section>
+
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="entryForm" autocomplete="off">
+<div class="heading"><h2 id="editTitle">Новая запись</h2><button class="close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="fields"><label>Раздел<select id="category"></select></label>
+<label>Дата<input id="date" type="date" min="1900-01-01" max="9999-12-31" required></label></div>
+<label>Заголовок<input type="text" id="title" required maxlength="100"></label>
+<label id="sumField" hidden>Оплачено, ₽<input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" max="999999999"></label>
+<label id="endField" hidden>Гарантия до, если известна<input id="until" type="date" max="9999-12-31"></label>
+<label>Заметка<textarea rows="3" id="memo" maxlength="3000"></textarea></label>
+<div class="photo"><img id="preview" alt="Вложение" hidden>
+<button type="button" id="attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>Выбрать фото</button>
+<button type="button" id="unattach" hidden>Убрать фото</button></div>
+<input id="upload" type="file" hidden accept="image/jpeg,image/png,image/webp">
+<small>Один снимок JPG, PNG или WebP до 15 МБ. Сохранится уменьшенная копия. Избегайте личных данных и реквизитов.</small>
+<p class="alert" id="editError" role="alert" hidden></p>
+<div class="foot"><button type="button" id="remove" class="danger" hidden>Удалить</button><button id="save" type="submit" class="solid">Сохранить</button></div>
+</form>
+</dialog>
+<dialog id="tools" aria-labelledby="toolTitle">
+<div class="heading"><h2 id="toolTitle">Копия и печать</h2><button class="close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<p>Копия JSON содержит все записи журнала и снимки без шифрования. Храните её в безопасном месте. Настройки «Моего дома» хранятся отдельно.</p>
+<button class="solid" id="export" type="button">Скачать копию JSON</button>
+<button id="print" type="button">Печать полного журнала с фото и платежами</button>
+<button id="toolsSummary" type="button" disabled>Сводка для следующего владельца</button>
+<p>При загрузке копии добавятся только недостающие записи. Записи с тем же идентификатором сохранятся в текущей версии.</p>
+<button id="restore" type="button">Загрузить копию</button>
+<input id="json" type="file" hidden accept=".json,application/json">
+<p id="fileStatus" role="status" hidden></p>
+<button id="erase" class="danger" type="button">Очистить журнал</button>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+<div class="heading"><h2 id="reviewTitle">Выберите записи</h2><button type="button" data-close class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<p id="reviewText"></p>
+<label class="selectAll"><input type="checkbox" id="selectAll">Выбрать все</label>
+<div id="incoming"></div>
+<div class="import-foot">
+<p id="importStatus" role="status"></p>
+<button id="confirmImport" type="button" class="solid" disabled>Добавить в кабинет</button>
+</div>
+</dialog>
+<dialog id="guard" aria-labelledby="guardTitle">
+<div><h2 id="guardTitle">История дома скрыта</h2>
+<p id="guardText" role="status"></p>
+<div><button id="check" type="button">Проверить вход</button>
+<a href="account.html" target="_blank" rel="noopener">Открыть кабинет</a></div>
+</div>
+</dialog>
+<dialog id="viewer" aria-label="Снимок"><button class="close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button><img id="large" alt=""></dialog>
+<script src="/assets/js/calc.js"></script>
+<script src="/home6.js"></script>
+<script src="/passport6.js"></script>
+</body></html>

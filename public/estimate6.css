@@ -1,0 +1,104 @@
+/* Estimate workspace. A persistent quote sits alongside editable specifications. */
+.inside[data-page="ceny"] .feature-head{padding-block:clamp(40px,5vw,78px)}
+.inside[data-page="ceny"] .feature-head .muted{color:#dddcd8;font-size:.92rem}
+#sborka,#komplektacii,#g-card{scroll-margin-top:80px}
+#sborka{background:#f5f5f2;color:#222723;padding:clamp(36px,5vw,80px) 0;--t:#202723;--muted:#5e665e}
+#sborka .wrap{max-width:1280px}
+#sborka .game-head{max-width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 28px;margin:0 0 2rem}
+#sborka .game-head h2{margin:0;font-size:clamp(2.15rem,3.8vw,4rem);color:inherit}
+#sborka .game-head p{color:var(--muted);max-width:60ch;margin:0;grid-column:1}
+#sborka .game-head a,#sborka .est-compare{color:#2e352f;text-decoration:underline;text-underline-offset:.27em;white-space:normal;justify-self:start;font-weight:540}
+#sborka .game-head a{grid-area:1 / 2}
+#sborka .game-head a:hover,#sborka .est-compare:hover{color:#865029}
+#sborka .game-grid{grid-template-columns:minmax(320px,36%) minmax(0,1fr);gap:clamp(25px,4vw,72px)}
+#sborka .game-card{min-width:0;background:#202522;color:white;border:0;border-radius:20px;padding:clamp(20px,2vw,34px);gap:13px;top:92px}
+#sborka .est-spec{color:#ebcaa8;font-size:1rem;font-weight:550}
+#sborka .g-total{font-size:clamp(2rem,3vw,3.3rem);letter-spacing:-.046em;font-weight:520;line-height:1.13;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sborka .est-meter{background:#434a45;height:5px;border-radius:4px;margin-top:8px;overflow:hidden}
+#sborka .est-meter i{display:block;height:100%;background:#abcfb3;border-radius:4px}
+#sborka .est-delta{color:#c2dfc8;margin:0;font-weight:510;font-size:1rem}
+#sborka.est-over .est-meter i{background:#e7af84}
+#sborka.est-over .est-delta{color:#f3c29e}
+#sborka .g-perm2,#sborka .g-estimate{color:#c5cac5;font-size:.9rem;line-height:1.45}
+#sborka .est-shipping{color:#f5d4b5;border-left:2px solid #e6b98f;padding-left:12px;font-size:.94rem;line-height:1.4;margin:0}
+#sborka .g-lines{margin:3px 0}
+#sborka .g-lines summary{color:#faf8f4;font-size:1rem;font-weight:560;padding:3px 0}
+#sborka .g-lines li{border-color:#ffffff32;gap:12px;padding:10px 0;font-size:.92rem;line-height:1.4;align-items:start}
+#sborka .g-lines li span:last-child{white-space:nowrap;font-weight:560}
+#sborka .game-card .btn{color:#242723;background:#fff;border-color:#fff;padding:15px 10px;white-space:normal;border-radius:12px}
+#sborka .game-card .btn:hover{background:#f0cda9;border-color:#f0cda9}
+#sborka .est-back{font-size:.96rem;color:#fff;text-align:center;padding:6px;text-decoration:underline;text-underline-offset:.25em}
+#sborka .game-build{gap:16px}
+#sborka .g-base{border:0;background:white;border-radius:16px;min-width:0;padding:clamp(18px,2vw,30px);margin:0;gap:16px;display:grid;grid-template-columns:1fr 1fr;align-items:end}
+#sborka .g-base>legend{float:left;grid-column:1/-1;padding:0;color:var(--ink);font-size:1.45rem;font-weight:550;letter-spacing:-.03em}
+#sborka .field{min-width:0;margin:0;gap:8px}
+#sborka .g-base>label:first-of-type{grid-column:1/-1}
+#sborka .g-base .range-field{grid-column:1/-1}
+#sborka .g-base span,#sborka .segmented legend{color:var(--ink);font-size:1rem}
+#sborka .g-base input:not([type=radio]):not([type=range]){background:#fafaf8;min-width:0;border:1px solid #c7cbc5;padding:10px 14px;color:var(--ink);font:550 1.1rem var(--font);height:50px;border-radius:10px}
+#sborka .g-base input[name=limit]{font-size:1.4rem}
+#sborka .g-base :is(.est-region,.est-distance,.est-info){grid-column:1/-1}
+#sborka .g-base .est-distance[hidden],#sborka .est-shipping[hidden]{display:none}
+#sborka .g-base select{appearance:auto;cursor:pointer;width:100%;min-width:0;background:#fafaf8;border:1px solid #c7cbc5;padding:10px 12px;color:var(--ink);font:500 1rem var(--font);height:50px;border-radius:10px}
+#sborka .g-base select:focus-visible{outline:3px solid #a36135;outline-offset:2px}
+#sborka .est-info{margin:-4px 0 0;color:var(--muted);font-size:.94rem;line-height:1.42}
+#sborka.est-invalid .est-info{color:#a33320}
+#sborka.est-invalid .game-card :is(.est-meter,.est-delta,.g-lines,.g-estimate,.g-perm2){display:none}
+#sborka .g-base input[type=range]{accent-color:#282e29;height:28px;cursor:pointer;padding:0;margin:0;width:100%}
+#sborka .segmented{grid-column:1/-1;margin:0;min-width:0}
+#sborka .segmented span{display:grid;align-items:center;color:var(--ink);font-size:.95rem;background:white;border-color:#c7cbc5;line-height:1.25;padding:12px 7px;border-radius:11px}
+#sborka .segmented input:checked+span{color:white;background:#242a26;border-color:#242a26}
+#sborka .field:last-child{grid-column:1/-1}
+#sborka .est-compare{margin:6px 0}
+#sborka .g-slots{display:grid;gap:10px}
+#sborka .est-group{min-width:0;background:white;border:1px solid #dedfd9;border-radius:14px;padding:0 18px}
+#sborka .est-group>summary{padding:18px 0;list-style:none;display:grid;align-items:center;grid-template-columns:minmax(9em,1fr) 1fr 16px;gap:16px;cursor:pointer;line-height:1.26}
+#sborka .est-group>summary::-webkit-details-marker{display:none}
+#sborka .est-group>summary::after{content:"";height:9px;width:9px;border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin-bottom:5px}
+#sborka .est-group[open]>summary::after{transform:rotate(225deg);margin:5px 0 0}
+#sborka .est-group>summary span{font-size:1.14rem;font-weight:570;letter-spacing:-.025em}
+#sborka .est-group>summary small{color:var(--muted);font-size:.93rem;text-align:right}
+#sborka .est-hint,#sborka .est-disabled{font-size:.96rem;color:var(--muted);margin:0 0 12px}
+#sborka .g-slot>legend{position:absolute;clip-path:inset(100%);width:1px;height:1px}
+#sborka .g-cards{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+#sborka .g-item-body{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 16px;background:#f7f7f4;border:1px solid #e2e3df;padding:15px;position:relative}
+#sborka .g-item-body b{font-size:1rem;color:#222722}
+#sborka .g-note{grid-column:1;color:var(--muted);font-size:.9rem}
+#sborka .g-price{grid-column:2;grid-row:1/3;font-size:.95rem;color:#3f4942;font-weight:540;white-space:nowrap}
+#sborka .g-item input:checked+.g-item-body{background:#fff;border-color:#313731;box-shadow:inset 0 0 0 .5px #313731}
+#sborka .g-item input:checked+.g-item-body .g-price{color:#76502e}
+#sborka .g-item:hover .g-item-body{border-color:#81897f}
+#sborka .g-item input:focus-visible+.g-item-body,#sborka summary:focus-visible{outline:3px solid #a36135;outline-offset:2px}
+#sborka .est-dock{display:none}
+#komplektacii .table-scroll{border-radius:12px}
+#komplektacii table td[colspan]{color:#704320;font-weight:560;background:#f3ece3}
+@media(max-width:960px){
+ #sborka .game-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ #sborka .game-card{max-height:none;position:static;order:2}
+ #sborka .est-dock:not([hidden]){position:fixed;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:24;top:72px;left:0;right:0;background:#202522;color:#fff;padding:8px var(--pad);border-top:1px solid #ffffff32;line-height:1.33}
+ #sborka .est-dock :is(b,small){display:block}
+ #sborka .est-dock small{font-size:.875rem;color:#c2dfc8}
+ #sborka.est-over .est-dock small{color:#f3c29e}
+ #sborka .est-dock a{padding:10px 14px;line-height:1.25;font-size:.94rem;background:#fff;color:#232722;border-radius:10px}
+ #sborka #g-card{scroll-margin-top:143px}
+ #sborka :is(summary,input,select){scroll-margin-top:155px;scroll-margin-bottom:100px}
+ #sborka .game-head{margin-bottom:1rem}
+ #sborka .game-head h2{font-size:2rem}
+ #sborka .game-head p{grid-column:1/-1;font-size:1rem}
+ #sborka .game-head a{font-size:.94rem}
+ #sborka .game-head{gap:12px}
+}
+@media(max-width:600px){
+ #sborka .g-base,#sborka .game-card{padding:16px}
+ #sborka .game-card{border-radius:14px}
+ #sborka .g-base .segmented span{font-size:.875rem;padding-inline:3px}
+ #sborka .est-group{padding-inline:13px}
+ #sborka .est-group>summary{grid-template-columns:1fr 16px;gap:6px 10px;padding-block:14px}
+ #sborka .est-group>summary small{text-align:left;grid-column:1}
+ #sborka .est-group>summary::after{grid-column:2;grid-row:1/3}
+ #sborka .g-item-body{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px}
+ #sborka .g-price{grid-column:1;grid-row:auto}
+ #sborka .game-grid{gap:22px}
+ #sborka .game-head h2{font-size:1.9rem}
+ #sborka .g-lines li{font-size:.875rem}
+}

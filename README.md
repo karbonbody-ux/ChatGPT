@@ -1,24 +1,9 @@
-# KARBON BODY — website concept
+# Новицкий. Интеллектуальная ручная работа.
 
-Premium + technology direction for the KARBON BODY construction brand.
+Версия 13 для Vercel. Проект GitHub `karbonbody-ux/ChatGPT`, ветка `main`, сборка `npm run build` с настройками Next.js. Для локального запуска выполните `npm install`, затем `npm run dev`. Для проверки выполните `node --test tests/public.test.cjs`.
 
-## Stack
-- Next.js 15 / React 19 / TypeScript
-- Custom responsive CSS
-- Lucide icons
-
-## Local development
-```bash
-npm install
-npm run dev
-```
-
-## Before production
-- Replace demo logo lettering with the approved original brand mark.
-- Replace stock photography with licensed KARBON BODY project photography and a real hero video.
-- Verify all statistics, project names, areas, prices, warranty terms and contact details.
-- Connect the lead form to the company's CRM or email provider; the current form is a UI demonstration only.
-- Replace the demo calculator rates with approved pricing rules.
-- Add privacy policy and consent text approved by the company.
-
-Deploy by importing this repository into Vercel. Framework preset: Next.js; build command: `npm run build`.
+- Основная версия расположена в `public/index.html`, английская в `public/en/index.html`. Правила `next.config.ts` обслуживают корневые адреса, сохраняя обычные ссылки на HTML, изображения и видео.
+- Калькуляторы, календарь, библиотека, игры и история дома работают в браузере. Черновики и журнал хранятся в браузере на текущем домене. Для переноса журнала воспользуйтесь выгрузкой и импортом JSON.
+- Формы готовят письмо на опубликованный контакт мастерской. Посетитель проверяет и отправляет его в почтовом приложении. Фотографии прикрепляются в почтовом приложении. Корзина позволяет запросить счёт по почте.
+- Существующие серверные маршруты выставления счетов и уведомлений Т-Банка сохранены. См. [PAYMENTS.md](PAYMENTS.md). Секреты остаются в настройках окружения. Публичная форма не получает административный токен.
+- Для полноценного онлайн-кабинета и автоматического приёма заказов потребуется отдельная серверная часть с постоянным хранилищем. Административные экраны и локальные данные сервера Timeweb в этот выпуск не входят.

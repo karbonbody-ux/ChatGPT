@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2522">
+<title>Дом через 20 лет · Игра мастерской «Новицкий»</title>
+<meta name="description" content="Найдите слабые места в каркасном доме до отделки. Сравните расходы на проверку и ремонт за 20 лет в интерактивной игре Новицкий.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nowitsky73.ru/years.html">
+<link rel="alternate" hreflang="ru" href="https://nowitsky73.ru/years.html">
+<link rel="alternate" hreflang="en" href="https://nowitsky73.ru/en/years.html">
+<link rel="preload" href="/media/onest-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/years7.css">
+<link rel="stylesheet" href="/quality10.css">
+</head>
+<body class="quality">
+<header>
+ <a href="./" class="brand"><img src="/media/logo-light.svg" width="28" height="34" alt="">Новицкий</a>
+ <h1>Дом через 20 лет</h1>
+ <nav aria-label="Навигация">
+  <button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12.6 12 14m0 3v.1"/></svg>Как играть</button>
+  <a class="exit" href="./#my-home" aria-label="Выйти в Мой дом"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+ </nav>
+</header>
+<main id="quality">
+ <section class="siteView" aria-label="Интерактивный осмотр">
+  <div id="world" aria-hidden="true"></div>
+  <div id="stepList" role="group" aria-label="Этапы проверки"></div>
+  <div id="targets" role="group" aria-label="Метки для осмотра"></div>
+  <div class="fieldLabel"><div id="tool"></div><div id="reading" role="status"></div></div>
+  <button type="button" id="compare10" hidden aria-controls="world reading"></button>
+  <span class="simLabel">Игровая модель</span>
+ </section>
+ <section class="inspector" aria-labelledby="caption10">
+  <div class="top10"><span id="part"></span><button type="button" id="again">Сначала</button></div>
+  <div class="pane10">
+   <p id="eyebrow"></p>
+   <h2 id="caption10" tabindex="-1"></h2>
+   <p id="lead10"></p>
+   <div id="tools10"></div>
+   <div id="feedback10" role="status" aria-atomic="true"></div>
+   <div id="buttons10"></div>
+  </div>
+  <footer class="trail10">
+   <button type="button" id="helpCosts">Суммы условные. Как считаем?</button>
+   <a href="years-life.html">Игра «Жизнь в доме»</a>
+  </footer>
+ </section>
+</main>
+<dialog id="manual" aria-labelledby="readMe">
+ <div class="row"><h3 id="readMe">Как играть</h3><button type="button" class="exit" id="dismiss" aria-label="Закрыть">×</button></div>
+ <div id="about10"></div>
+</dialog>
+<dialog id="reset10" aria-labelledby="restartTitle">
+ <h3 id="restartTitle">Начать осмотр заново?</h3>
+ <p>Сбросятся только игровые решения. Смета вашего дома сохранится.</p>
+ <form method="dialog"><button class="primary" value="reset">Начать заново</button><button value="cancel">Продолжить игру</button></form>
+</dialog>
+<noscript>Для осмотра включите JavaScript.</noscript>
+<script src="/assets/js/calc.js"></script><script src="/home6.js"></script><script src="/years7.js"></script><script src="/quality10.js"></script>
+</body></html>

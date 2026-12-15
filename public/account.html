@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b211e">
+<meta name="referrer" content="no-referrer">
+<title>Личный кабинет · KARBON ID</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/account8.css">
+</head>
+<body>
+<header><a class="mark" href="./"><img src="/media/logo-light.svg" width="34" height="39" alt="">Новицкий</a>
+<nav aria-label="Навигация"><a id="homeQuick" href="./#my-home">Мой дом</a><a href="passport.html">История дома</a></nav>
+<div class="controls"><a class="lang" href="/en/account.html">EN</a><a href="./" class="close" aria-label="На главную"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></a></div></header>
+<main>
+<section class="scene" aria-label="Номер дома">
+ <img class="land" src="/media/forest6.webp" alt="">
+ <div class="plate" id="plate">
+  <div class="brand"><img src="/media/logo-light.svg" width="32" height="38" alt="">KARBON ID</div>
+  <div class="holder"><span id="example">Пример номера дома</span>
+    <div class="serial"><strong id="serial">KB-7XM4-2N8R-QH5P</strong><button id="copy" aria-label="Скопировать номер дома" title="Скопировать" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v12h1"/></svg></button></div>
+  </div>
+  <div class="platefoot"><span id="plateName">Дом в соснах</span><span id="plateArea"></span></div>
+ </div>
+</section>
+<section class="panel" aria-labelledby="title">
+<div class="desk">
+<div class="top"><h1 id="title">Личный кабинет</h1><div id="exit"></div></div>
+<div id="contact" class="contact" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span id="username"></span></div>
+<p id="message" aria-live="polite">Проверяем вход…</p>
+<section id="service" aria-labelledby="workName" hidden>
+ <p class="muted" id="workSource"></p>
+ <h2 id="workName"></h2>
+ <p id="workMeta"></p>
+ <p id="photoHint"></p>
+ <div class="options"><a id="photo" class="primary">Запросить оценку по фото</a><a id="workOptions" class="light">Посмотреть варианты</a></div>
+</section>
+<div id="guest" hidden>
+ <h2>Один дом. Один номер.</h2>
+ <p id="guestCopy">Сохраните смету, фотографии скрытых работ и гарантии под одним номером. Вернуться к ним можно с другого устройства.</p>
+ <div id="signins"></div>
+ <p id="tip" class="muted"></p>
+</div>
+<div id="data" hidden>
+ <div class="titleline"><h2 id="houseName"></h2><button id="edit" class="edit" aria-label="Изменить название" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.85 2.85 0 0 1 4 4L8 20l-5 1ZM14 6l4 4"/></svg></button></div>
+ <p class="muted" id="version"></p>
+ <dl id="construction">
+  <div><dt>Площадь дома</dt><dd id="area"></dd></div>
+  <div><dt>Комплектация</dt><dd id="kit"></dd></div>
+  <div><dt>Ориентир по смете</dt><dd id="price"></dd></div>
+ </dl>
+ <p class="muted" id="delivery" hidden></p>
+ <p id="explain"></p>
+ <div class="options"><button id="store" class="primary" hidden></button><button id="take" class="light" hidden>Открыть в смете</button></div>
+ <p id="different" hidden class="muted"></p>
+</div>
+<p id="status" role="status" hidden></p>
+<button id="retry" class="light" hidden>Обновить данные</button>
+<div class="dest">
+ <a href="passport.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3ZM12 6v15"/></svg><div><b>История дома</b><small id="events">Этапы стройки, фотографии и гарантии</small></div></a>
+ <a id="planLink" href="./#my-home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-8h4v8"/></svg><div><b id="planTitle">Мой дом</b><small id="plan">Планировка и комплектация на этом устройстве</small></div></a>
+ <a id="costLink" href="./#ownership"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8M9 12h.6m4.8 0h.6M9 16.5h.6m4.8 0h.6"/></svg><div><b id="costTitle">Стоимость владения</b><small id="cost">Расходы на 5, 10 и 20 лет</small></div></a>
+</div>
+<details><summary>Как работает KARBON ID?</summary>
+ <p>Как VIN у автомобиля, KARBON ID помогает отличить один дом от другого. Это внутренний номер дома в нашей мастерской. Он не заменяет кадастровый номер и не подтверждает право собственности.</p>
+ <p>Первое сохранение создаёт одну карточку дома на аккаунт. Можно добавить и уже построенный дом. При смене названия или параметров номер сохранится. По номеру нельзя войти или открыть фотографии.</p>
+ <p>Перед продажей откройте историю дома и подготовьте сводку. В неё войдут только разделы, даты работ и сроки гарантий.</p>
+</details>
+<a class="privacy" href="privacy.html#account"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM9 12l2 2 4-5"/></svg>О хранении данных</a>
+<noscript>Для работы кабинета включите JavaScript.</noscript>
+</div></section>
+</main>
+<dialog aria-labelledby="dialogTitle" id="dialog">
+ <form id="save">
+ <div class="top"><h2 id="dialogTitle"></h2><button type="button" class="close" id="cancel" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <label id="nameLabel">Название дома<input id="name" autocomplete="off" required maxlength="60"></label>
+ <p id="check"></p>
+ <p id="note" class="muted"></p><p id="problem" role="alert" hidden></p>
+ <button id="confirm" class="primary" type="submit"></button>
+ </form>
+</dialog>
+<script src="/assets/js/calc.js"></script><script src="/home6.js"></script><script src="/account8.js"></script>
+</body></html>

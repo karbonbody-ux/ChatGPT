@@ -1,0 +1,403 @@
+[
+  {
+    "id": "framework-model1",
+    "type": "house",
+    "name": "Framework model 1",
+    "area": 42.8,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 0,
+    "summary": "Компактный одноэтажный дом: кухня-столовая, две спальни и санузел. Хороший вариант для дачи или первого дома.",
+    "features": [
+      "Кухня-столовая 22,92 м²",
+      "Спальня 9,02 м²",
+      "Спальня 6,97 м²",
+      "Санузел 3,89 м²",
+      "Фальцевая кровля Grand Line"
+    ],
+    "en": {
+      "summary": "A compact single-storey house: kitchen-dining room, two bedrooms and a bathroom. A good choice for a country house or a first home.",
+      "features": [
+        "Kitchen-dining room 22.92 m²",
+        "Bedroom 9.02 m²",
+        "Bedroom 6.97 m²",
+        "Bathroom 3.89 m²",
+        "Grand Line standing seam roof"
+      ]
+    }
+  },
+  {
+    "id": "framework-modelu2",
+    "type": "house",
+    "name": "Framework model U2",
+    "area": 61.6,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 24.5,
+    "summary": "Одноэтажный дом с четырьмя вариантами планировки: две или три спальни, а в одном из вариантов вместо третьей спальни — сауна.",
+    "features": [
+      "4 варианта планировки",
+      "Кухня-гостиная до 31,46 м²",
+      "2–3 спальни или спальни и сауна",
+      "Терраса 24,5–45,5 м²",
+      "Фальцевая кровля Grand Line"
+    ],
+    "en": {
+      "summary": "A single-storey house with four layout options: two or three bedrooms, and in one option a sauna instead of the third bedroom.",
+      "features": [
+        "4 layout options",
+        "Kitchen-living room up to 31.46 m²",
+        "2–3 bedrooms, or bedrooms and a sauna",
+        "Terrace 24.5–45.5 m²",
+        "Grand Line standing seam roof"
+      ]
+    }
+  },
+  {
+    "id": "framework-modelu3",
+    "type": "house",
+    "name": "Framework model U3",
+    "area": 60.3,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 18.25,
+    "summary": "Одноэтажный дом с четырьмя вариантами планировки: с большой спальней, с детской или с сауной.",
+    "features": [
+      "4 варианта планировки",
+      "Кухня-гостиная до 30,78 м²",
+      "Вариант с сауной 10,71 м²",
+      "Терраса 18,25 м²",
+      "Фальцевая кровля Grand Line"
+    ],
+    "en": {
+      "summary": "A single-storey house with four layout options: with a large bedroom, with a children’s room or with a sauna.",
+      "features": [
+        "4 layout options",
+        "Kitchen-living room up to 30.78 m²",
+        "Option with a 10.71 m² sauna",
+        "Terrace 18.25 m²",
+        "Grand Line standing seam roof"
+      ]
+    }
+  },
+  {
+    "id": "framework-model3",
+    "type": "house",
+    "name": "Framework model 3",
+    "area": 57.8,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 25.68,
+    "summary": "Загородный дом с кухней-гостиной, двумя спальнями, отдельной сауной с душевой и большой террасой.",
+    "features": [
+      "Кухня-гостиная 21,34 м²",
+      "Две спальни 9,06 и 9,91 м²",
+      "Сауна с душевой 5,56 м²",
+      "Терраса 25,68 м²",
+      "Общая площадь с террасой 83,43 м²"
+    ],
+    "en": {
+      "summary": "A country house with a kitchen-living room, two bedrooms, a separate sauna with a shower and a large terrace.",
+      "features": [
+        "Kitchen-living room 21.34 m²",
+        "Two bedrooms, 9.06 and 9.91 m²",
+        "Sauna with shower 5.56 m²",
+        "Terrace 25.68 m²",
+        "Total area with terrace 83.43 m²"
+      ]
+    }
+  },
+  {
+    "id": "model-kiber",
+    "type": "house",
+    "name": "Model Кибер",
+    "area": 59.8,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 27.63,
+    "summary": "Одноэтажный дом с просторной кухней-гостиной, двумя спальнями и большой террасой.",
+    "features": [
+      "Кухня-гостиная 33,37 м²",
+      "Спальни 10,20 и 5,82 м²",
+      "Санузел 4,13 м²",
+      "Терраса 27,63 м²"
+    ],
+    "en": {
+      "name": "Model Kiber",
+      "summary": "A single-storey house with a spacious kitchen-living room, two bedrooms and a large terrace.",
+      "features": [
+        "Kitchen-living room 33.37 m²",
+        "Bedrooms 10.20 and 5.82 m²",
+        "Bathroom 4.13 m²",
+        "Terrace 27.63 m²"
+      ]
+    }
+  },
+  {
+    "id": "barn4",
+    "type": "house",
+    "name": "Barn 4",
+    "area": 71,
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "roof": "barn",
+    "terrace": 20.52,
+    "summary": "Одноэтажный барнхаус с кухней-гостиной, двумя одинаковыми спальнями, постирочной и террасой с крыльцом.",
+    "features": [
+      "Кухня-гостиная 23,38 м²",
+      "Две спальни по 10,36 м²",
+      "Ванная 7,64 м²",
+      "Постирочная-гардеробная",
+      "Терраса с крыльцом 20,52 м²"
+    ],
+    "en": {
+      "summary": "A single-storey barnhouse with a kitchen-living room, two identical bedrooms, a laundry room and a terrace with a porch.",
+      "features": [
+        "Kitchen-living room 23.38 m²",
+        "Two bedrooms of 10.36 m² each",
+        "Bathroom 7.64 m²",
+        "Laundry and walk-in wardrobe",
+        "Terrace with porch 20.52 m²"
+      ]
+    }
+  },
+  {
+    "id": "framework-model4",
+    "type": "house",
+    "name": "Framework model 4",
+    "area": 83.4,
+    "floors": 1,
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 18.78,
+    "summary": "Дом для семьи с детьми: большая кухня-гостиная, спальня родителей и две детские.",
+    "features": [
+      "Кухня-гостиная 47,45 м²",
+      "Спальня родителей 13,94 м²",
+      "Две детские",
+      "Второй санузел или техпомещение на выбор",
+      "Терраса 18,78 м²"
+    ],
+    "en": {
+      "summary": "A house for a family with children: a large kitchen-living room, a main bedroom and two children’s rooms.",
+      "features": [
+        "Kitchen-living room 47.45 m²",
+        "Main bedroom 13.94 m²",
+        "Two children’s rooms",
+        "Second bathroom or utility room, your choice",
+        "Terrace 18.78 m²"
+      ]
+    }
+  },
+  {
+    "id": "model-t",
+    "type": "house",
+    "name": "Model T",
+    "area": 94.2,
+    "floors": 1,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "roof": "gable",
+    "terrace": 0,
+    "summary": "Одноэтажный дом с кухней-гостиной, тремя спальными комнатами, двумя санузлами, гардеробом и техпомещением.",
+    "features": [
+      "Кухня-гостиная 25,40 м²",
+      "Две спальни и детская",
+      "Два санузла",
+      "Гардероб 5,23 м²",
+      "Терраса"
+    ],
+    "en": {
+      "summary": "A single-storey house with a kitchen-living room, three bedrooms, two bathrooms, a wardrobe and a utility room.",
+      "features": [
+        "Kitchen-living room 25.40 m²",
+        "Two bedrooms and a children’s room",
+        "Two bathrooms",
+        "Wardrobe 5.23 m²",
+        "Terrace"
+      ]
+    }
+  },
+  {
+    "id": "framework-model5",
+    "type": "house",
+    "name": "Framework model 5",
+    "area": 105,
+    "floors": 1,
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 18.57,
+    "summary": "Дом на три спальни с тремя вариантами планировки: с мастер-спальней, с постирочной или с сауной и кабинетом.",
+    "features": [
+      "3 варианта планировки",
+      "Кухня-гостиная 33,34 м²",
+      "Три спальни",
+      "Гардеробная и кладовая",
+      "Терраса 18,57 м² и крыльцо"
+    ],
+    "en": {
+      "summary": "A three-bedroom house with three layout options: with a master bedroom, with a laundry room, or with a sauna and a study.",
+      "features": [
+        "3 layout options",
+        "Kitchen-living room 33.34 m²",
+        "Three bedrooms",
+        "Walk-in wardrobe and pantry",
+        "Terrace 18.57 m² and porch"
+      ]
+    }
+  },
+  {
+    "id": "framework-model9",
+    "type": "house",
+    "name": "Framework model 9",
+    "area": 120.2,
+    "floors": 1,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "roof": "gable",
+    "terrace": 0,
+    "summary": "Загородный дом с кухней-гостиной 47 м², тремя спальнями, кабинетом, сауной и террасой во всю ширину фасада.",
+    "features": [
+      "Кухня-гостиная 47,45 м²",
+      "Спальня родителей и две детские",
+      "Кабинет и сауна",
+      "Санузел и ванная",
+      "Терраса во всю ширину фасада"
+    ],
+    "en": {
+      "summary": "A country house with a 47 m² kitchen-living room, three bedrooms, a study, a sauna and a terrace along the whole front.",
+      "features": [
+        "Kitchen-living room 47.45 m²",
+        "Main bedroom and two children’s rooms",
+        "Study and sauna",
+        "Toilet and bathroom",
+        "Terrace along the whole front"
+      ]
+    }
+  },
+  {
+    "id": "framework-model7",
+    "type": "house",
+    "name": "Framework model 7",
+    "area": 126.6,
+    "floors": 1,
+    "bedrooms": 4,
+    "bathrooms": 2,
+    "roof": "gable",
+    "terrace": 0,
+    "summary": "Большой одноэтажный дом: просторная общая зона, мастер-спальня, три спальни и игровая для детей.",
+    "features": [
+      "Кухня-гостиная 43,92 м²",
+      "Мастер-спальня 21 м²",
+      "Три спальни и игровая",
+      "Ванная и санузел",
+      "Терраса"
+    ],
+    "en": {
+      "summary": "A large single-storey house: a spacious living area, a master bedroom, three bedrooms and a playroom for children.",
+      "features": [
+        "Kitchen-living room 43.92 m²",
+        "Master bedroom 21 m²",
+        "Three bedrooms and a playroom",
+        "Bathroom and toilet",
+        "Terrace"
+      ]
+    }
+  },
+  {
+    "id": "banya-model-start",
+    "type": "bath",
+    "name": "Баня model START",
+    "area": 30.6,
+    "floors": 1,
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "roof": "barn",
+    "terrace": 10.5,
+    "priceOnRequest": true,
+    "summary": "Компактная баня в стиле барнхаус с террасой под барбекю.",
+    "features": [
+      "Парная 7,4 м²",
+      "Душевая 4,4 м²",
+      "Санузел 2,7 м²",
+      "Тамбур 2,7 м²",
+      "Терраса 10,5 м²"
+    ],
+    "en": {
+      "name": "Bathhouse model START",
+      "summary": "A compact barnhouse-style bathhouse with a barbecue terrace.",
+      "features": [
+        "Steam room 7.4 m²",
+        "Shower room 4.4 m²",
+        "Toilet 2.7 m²",
+        "Entrance lobby 2.7 m²",
+        "Terrace 10.5 m²"
+      ]
+    }
+  },
+  {
+    "id": "banya-model1",
+    "type": "bath",
+    "name": "Баня model 1",
+    "area": 43,
+    "floors": 1,
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "roof": "gable",
+    "terrace": 0,
+    "priceOnRequest": true,
+    "summary": "Баня площадью 43 м². Планировку и состав помещений пришлём по запросу.",
+    "features": [
+      "Общая площадь 43 м²"
+    ],
+    "en": {
+      "name": "Bathhouse model 1",
+      "summary": "A 43 m² bathhouse. We send the floor plan and room list on request.",
+      "features": [
+        "Total area 43 m²"
+      ]
+    }
+  },
+  {
+    "id": "avtoport-m",
+    "type": "carport",
+    "name": "Автопорт М",
+    "area": 30,
+    "floors": 1,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "roof": "gable",
+    "terrace": 0,
+    "priceOnRequest": true,
+    "summary": "Постройка для автомобиля, которую можно использовать и как мастерскую, котельную или хранилище для лодки и инвентаря.",
+    "features": [
+      "Площадь 30 м²",
+      "Место для машины",
+      "Подходит под мастерскую или котельную",
+      "Хранение инвентаря и техники"
+    ],
+    "en": {
+      "name": "Carport M",
+      "summary": "A building for a car that also works as a workshop, a boiler room or storage for a boat and equipment.",
+      "features": [
+        "Area 30 m²",
+        "Space for a car",
+        "Suits a workshop or boiler room",
+        "Storage for tools and equipment"
+      ]
+    }
+  }
+]

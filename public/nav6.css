@@ -1,0 +1,24 @@
+.v6nav{display:none}.v6links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:40px}
+.kb-direct a:first-child{color:#f1c79e}.kb-direct a:last-child{display:block!important}
+@media(max-width:1130px){.kb-direct{display:none}}
+@media(max-width:860px){
+body:has(.v6nav){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.v6nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fafaf8f7;border-top:1px solid #0001;backdrop-filter:blur(15px);z-index:39;box-shadow:none;color:#565b56;padding-bottom:env(safe-area-inset-bottom);font-family:Onest,Arial,sans-serif}
+.v6nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;text-decoration:none;font-size:.8rem;letter-spacing:-.015em;height:67px;padding:0;border:0;color:inherit;font-weight:500}
+.v6nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v6nav a[aria-current]{color:#1a231e;font-weight:690}.v6nav a[aria-current] svg{fill:#e6c6a5;stroke-width:1.95}
+body:has(dialog[open]) .v6nav{visibility:hidden}
+html:has(.v6nav){scroll-padding-bottom:88px}
+}
+@media print{.v6nav,.v6links{display:none!important}}
+
+.kb-direct a.headline7{white-space:nowrap}
+@media(min-width:1131px) and (max-width:1280px){.kb-direct{gap:14px;font-size:.92rem}.kb-tools{gap:10px}.kb-brand{font-size:1.4rem}}
+@media(max-width:375px){body .kb-slot[href$="#care"] span:last-child{display:inline;font-size:.8rem;white-space:normal;text-align:right}}
+.kb-user8{display:flex;width:36px;height:42px;align-items:center;justify-content:center}
+.kb-tools .kb-user8 svg{width:23px;height:23px}
+.id8open{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;font-weight:500;font-size:.92rem;width:100%;padding:16px 0 4px;color:#252a25;border-top:1px solid #d8dbd6;margin-top:16px}
+.id8open strong{font-weight:640;font-size:.84rem;letter-spacing:.086em;white-space:nowrap}
+.id8open span{text-decoration:underline;text-underline-offset:.26em;text-align:right}
+@media (min-width:1131px) and (max-width:1310px){.kb-head{padding:0 3%}.kb-tools,.kb-direct{gap:12px}.kb-head .kb-call{padding:0 14px}.kb-direct{font-size:.9rem}}
+@media (max-width:860px){.kb-tools .kb-user8{display:none}.v6nav{grid-template-columns:repeat(5,minmax(0,1fr))}.v6nav a{font-size:clamp(.76rem,3.4vw,.9rem);letter-spacing:-.035em;white-space:nowrap}}

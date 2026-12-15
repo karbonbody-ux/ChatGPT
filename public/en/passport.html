@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202420">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Home history · Nowitsky</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/passport6.css">
+</head>
+<body>
+<header><div class="wrap">
+<a href="./" class="mark"><img src="/media/logo-light.svg" width="30" height="36" alt="">Nowitsky</a>
+<a href="account.html" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6.5 8-6.5s8 2.5 8 6.5"/></svg>My account</a>
+</div></header>
+<main class="wrap">
+<section class="cover">
+<div class="cover-head"><div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="recordScope">Personal journal</span></div>
+<h1>Home history</h1>
+<p id="plan" hidden></p><small id="estimate" hidden></small></div>
+<div class="swatch">
+<div class="plate" id="plate" hidden>
+<div><small>KARBON ID</small><code id="houseCode"></code></div>
+<button type="button" id="copyCode" aria-label="Copy KARBON ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg></button>
+<span role="status" id="copied" hidden></span>
+</div>
+</div>
+</section>
+<noscript>Enable JavaScript to use your journal.</noscript>
+<div class="toolbar">
+<div class="stats">
+<div><span>Entries</span><strong id="count">0</strong></div>
+<div><span>Photos</span><strong id="pics">0</strong></div>
+<div><span>Recorded payments</span><strong id="spent">0 ₽</strong></div>
+</div>
+<div class="actions"><button id="archive" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v12H4ZM2 4h20v5H2ZM10 13h4"/></svg>Backup & print</button>
+<button id="add" class="solid" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>New entry</button></div>
+</div>
+<div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3"/></svg><div><p id="visibility" role="status">Opening home history…</p>
+<a id="join" href="account.html" hidden>My account</a>
+<button type="button" class="inline" id="localImport" hidden>Choose entries from this browser</button>
+</div></div>
+<p id="warning" class="alert" role="alert" hidden></p>
+<p id="notice" role="status" hidden></p>
+<section class="transfer" aria-labelledby="transferHeading">
+<details id="handover">
+<summary>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v13H3zM3 8V4h7l3 4M9 13h6"/></svg>
+<span id="transferHeading">History for the next owner</span>
+<span id="completeness" role="status"></span>
+<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+<div class="handover-body">
+<p>A check means the journal has entries in that category. Add missing information or review the work before handover.</p>
+<ul id="checklist"></ul>
+<div class="transfer-end"><p>By default the summary shows only categories, dates and warranty periods. Titles, notes, photos, estimates and payments stay in your private journal.</p>
+<button class="solid" type="button" id="summaryShow" disabled>Preview summary</button></div>
+<small id="needEntry">Add a journal entry other than a payment to prepare a summary.</small>
+</div>
+</details>
+<nav aria-label="Home links"><a href="./#my-home">My home</a><a href="./#care">Home maintenance</a><a href="./#ownership">Ownership costs</a></nav>
+</section>
+<section class="timeline" id="history">
+<h2>Entries by date</h2>
+<div class="filter" id="filter" role="group" aria-label="Entry type"></div>
+<div class="empty" id="empty" hidden>
+<div class="emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg></div>
+<div><h3>Before the walls are closed</h3>
+<p>Take a photo of concealed work. Note the room and wall so you can find the photo later.</p></div>
+<button id="start" type="button">Log a milestone</button>
+</div>
+<div id="entries"></div>
+<p id="noMatch" hidden>No entries in this category yet.</p>
+</section>
+</main>
+<section class="wrap" id="handoverView" hidden aria-labelledby="summaryTitle">
+<div class="summary-controls">
+<button id="summaryReturn" type="button">Back to journal</button>
+<button id="summaryPrint" class="solid" type="button">Print summary or save PDF</button>
+</div>
+<p class="summary-hint">Review the summary before printing. It excludes private entries.</p>
+<label id="showHouseCode" hidden><input type="checkbox" id="includeCode">Include KARBON ID in this summary</label>
+<div class="sheet">
+<div class="sheet-top"><strong>Nowitsky</strong><time id="madeOn"></time></div>
+<div id="summaryCode" hidden></div>
+<h1 id="summaryTitle" tabindex="-1">History for the next owner</h1>
+<p>A summary from the owner’s personal journal. Keep the original work records, property documents and warranty certificates separately.</p>
+<div id="summaryLines"></div>
+</div>
+</section>
+
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="entryForm" autocomplete="off">
+<div class="heading"><h2 id="editTitle">New entry</h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="fields"><label>Category<select id="category"></select></label>
+<label>Date<input id="date" type="date" min="1900-01-01" max="9999-12-31" required></label></div>
+<label>Title<input type="text" id="title" required maxlength="100"></label>
+<label id="sumField" hidden>Amount paid, ₽<input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" max="999999999"></label>
+<label id="endField" hidden>Warranty expires, if known<input id="until" type="date" max="9999-12-31"></label>
+<label>Notes<textarea rows="3" id="memo" maxlength="3000"></textarea></label>
+<div class="photo"><img id="preview" alt="Attached photo" hidden>
+<button type="button" id="attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>Choose photo</button>
+<button type="button" id="unattach" hidden>Remove photo</button></div>
+<input id="upload" type="file" hidden accept="image/jpeg,image/png,image/webp">
+<small>One JPG, PNG or WebP up to 15 MB. A compact copy is stored. Omit personal details and bank information.</small>
+<p class="alert" id="editError" role="alert" hidden></p>
+<div class="foot"><button type="button" id="remove" class="danger" hidden>Delete</button><button id="save" type="submit" class="solid">Save entry</button></div>
+</form>
+</dialog>
+<dialog id="tools" aria-labelledby="toolTitle">
+<div class="heading"><h2 id="toolTitle">Backup & print</h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<p>Your unencrypted JSON backup contains all entries and photos. Keep it private. My home settings are stored separately.</p>
+<button class="solid" id="export" type="button">Download JSON backup</button>
+<button id="print" type="button">Print full journal with photos and payments</button>
+<button id="toolsSummary" type="button" disabled>Summary for the next owner</button>
+<p>Import adds missing entries only. If an entry already exists, its current version is kept.</p>
+<button id="restore" type="button">Import backup</button>
+<input id="json" type="file" hidden accept=".json,application/json">
+<p id="fileStatus" role="status" hidden></p>
+<button id="erase" class="danger" type="button">Clear journal</button>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+<div class="heading"><h2 id="reviewTitle">Choose entries</h2><button type="button" data-close class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<p id="reviewText"></p>
+<label class="selectAll"><input type="checkbox" id="selectAll">Select all</label>
+<div id="incoming"></div>
+<div class="import-foot">
+<p id="importStatus" role="status"></p>
+<button id="confirmImport" type="button" class="solid" disabled>Save to account</button>
+</div>
+</dialog>
+<dialog id="guard" aria-labelledby="guardTitle">
+<div><h2 id="guardTitle">Home history is hidden</h2>
+<p id="guardText" role="status"></p>
+<div><button id="check" type="button">Check sign-in</button>
+<a href="account.html" target="_blank" rel="noopener">Open account</a></div>
+</div>
+</dialog>
+<dialog id="viewer" aria-label="Photo"><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button><img id="large" alt=""></dialog>
+<script src="/assets/js/calc.js"></script>
+<script src="/home6.js"></script>
+<script src="/passport6.js"></script>
+</body></html>

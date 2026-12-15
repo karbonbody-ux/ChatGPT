@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2522">
+<title>Home in 20 years · Game Nowitsky</title>
+<meta name="description" content="Inspect five parts of a timber home before finishing. Compare building decisions and later repair costs in a 20-year simulation.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nowitsky73.ru/en/years.html">
+<link rel="alternate" hreflang="ru" href="https://nowitsky73.ru/years.html">
+<link rel="alternate" hreflang="en" href="https://nowitsky73.ru/en/years.html">
+<link rel="preload" href="/media/onest-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/years7.css">
+<link rel="stylesheet" href="/quality10.css">
+</head>
+<body class="quality">
+<header>
+ <a href="./" class="brand"><img src="/media/logo-light.svg" width="28" height="34" alt="">Nowitsky</a>
+ <h1>Home in 20 years</h1>
+ <nav aria-label="Navigation">
+  <button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12.6 12 14m0 3v.1"/></svg>How to play</button>
+  <a class="exit" href="./#my-home" aria-label="Exit to My home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+ </nav>
+</header>
+<main id="quality">
+ <section class="siteView" aria-label="Interactive inspection">
+  <div id="world" aria-hidden="true"></div>
+  <div id="stepList" role="group" aria-label="Inspection stages"></div>
+  <div id="targets" role="group" aria-label="Inspection points"></div>
+  <div class="fieldLabel"><div id="tool"></div><div id="reading" role="status"></div></div>
+  <button type="button" id="compare10" hidden aria-controls="world reading"></button>
+  <span class="simLabel">Simulation</span>
+ </section>
+ <section class="inspector" aria-labelledby="caption10">
+  <div class="top10"><span id="part"></span><button type="button" id="again">Restart</button></div>
+  <div class="pane10">
+   <p id="eyebrow"></p>
+   <h2 id="caption10" tabindex="-1"></h2>
+   <p id="lead10"></p>
+   <div id="tools10"></div>
+   <div id="feedback10" role="status" aria-atomic="true"></div>
+   <div id="buttons10"></div>
+  </div>
+  <footer class="trail10">
+   <button type="button" id="helpCosts">Illustrative amounts. How it works</button>
+   <a href="years-life.html">Play Life at home</a>
+  </footer>
+ </section>
+</main>
+<dialog id="manual" aria-labelledby="readMe">
+ <div class="row"><h3 id="readMe">How to play</h3><button type="button" class="exit" id="dismiss" aria-label="Close">×</button></div>
+ <div id="about10"></div>
+</dialog>
+<dialog id="reset10" aria-labelledby="restartTitle">
+ <h3 id="restartTitle">Start the inspection over?</h3>
+ <p>Only game choices will be cleared. Your home estimate stays as it is.</p>
+ <form method="dialog"><button class="primary" value="reset">Start over</button><button value="cancel">Continue playing</button></form>
+</dialog>
+<noscript>Enable JavaScript to inspect the house.</noscript>
+<script src="/assets/js/calc.js"></script><script src="/home6.js"></script><script src="/years7.js"></script><script src="/quality10.js"></script>
+</body></html>
