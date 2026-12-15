@@ -1,0 +1,125 @@
+/* The film sits behind the masthead only while the landing page is visible. */
+body[data-page=index]:has(.landing12:not([hidden])){padding-top:0}
+body[data-page=index] .kb-head .kb-brand img.signature13{width:clamp(174px,13.7vw,228px)}
+body:has(.landing12:not([hidden])) .kb-head.top{background:transparent;box-shadow:none;color:#fff;height:clamp(82px,6.9vw,110px)}
+body:has(.landing12:not([hidden])) .kb-head.top .kb-brand img{filter:brightness(0) invert(1)}
+body:has(.landing12:not([hidden])) .kb-head.top .kb-direct a,
+body:has(.landing12:not([hidden])) .kb-head.top .kb-tools .kb-bag{color:#fff}
+body:has(.landing12:not([hidden])) .kb-head.top .kb-direct a:hover{color:#f6c386}
+body:has(.landing12:not([hidden])) .kb-head.top #kbToggle,
+body:has(.landing12:not([hidden])) .kb-head.top .kb-call{color:white;background:#26221c3b;border:1px solid #ffffff99;backdrop-filter:blur(10px)}
+body:has(.landing12:not([hidden])) .kb-head.top .kb-call:hover,
+body:has(.landing12:not([hidden])) .kb-head.top #kbToggle:hover{background:#fff;color:#181817}
+body:has(.landing12:not([hidden])) .kb-head.top .kb-direct a:focus-visible{outline-color:#fff}
+body .landing12 #home{margin:0;min-height:clamp(650px,87svh,1020px);height:auto;border-radius:0;background:#2b251b;align-items:center;position:relative;scroll-margin-top:0}
+body .landing12 #home::before{background:linear-gradient(0deg,#110d09a6,transparent 28%,transparent 76%,#120c06a8),linear-gradient(90deg,rgba(17,13,10,.8),rgba(17,13,10,.58) 35%,rgba(24,15,6,.08) 78%)}
+body .landing12 #home #cinema>*{object-position:center 47%}
+body .landing12 #home .hero-main{width:100%;margin:0;padding:clamp(122px,10vw,190px) var(--gutter) clamp(123px,9.6vw,180px);align-self:center}
+body .landing12 #home .location12{color:#fffaf3;font-size:clamp(.94rem,1.15vw,1.3rem);letter-spacing:-.012em;font-weight:440}
+body .landing12 #home .location12 svg{color:#f7d3a3}
+html[lang] body .landing12 #home .hero-main h1{margin:clamp(22px,2vw,42px) 0 clamp(17px,1.7vw,34px) -.049em;font-size:clamp(64px,min(6.55vw,11.5vh),144px);line-height:.995;letter-spacing:-.062em;font-weight:480}
+body .landing12 #home .hero-main h1 span{font-weight:450;color:#f3d1a7}
+body .landing12 #home .promise14{max-width:26em;color:#fffcf8;line-height:1.43;font-weight:405;letter-spacing:-.011em;font-size:clamp(1.06rem,1.37vw,1.59rem);text-wrap:pretty}
+body .landing12 #home .hero-actions{margin:clamp(25px,2.45vw,46px) 0 0;gap:12px}
+body .landing12 #home .hero-actions a.btn{gap:12px;min-height:3.38em;padding:0 1.5em}
+body .landing12 #home .hero-actions svg{width:1.24em;height:1.24em;flex:none}
+body .landing12 #home .hero-actions .white svg{transform:rotate(90deg)}
+body .landing12 #home .film-footer{left:var(--gutter);right:var(--gutter);bottom:clamp(23px,2.35vw,47px);display:flex;align-items:center}
+body .landing12 #home .meet9{display:inline-flex;align-items:center;gap:13px}
+body .landing12 #home .portrait11{width:47px;height:47px;flex:none}
+body .landing12 #home .signature14{display:grid;gap:3px;font-weight:510;font-size:1rem}
+body .landing12 #home .signature14 small{font-size:.85rem;color:#ffffffe3;font-weight:400}
+body .landing12 #home .meet9:hover span{text-decoration:none}
+body .landing12 #home .meet9:hover small{text-decoration:underline;text-underline-offset:3px}
+body .landing12 #home .player{width:auto;gap:19px}
+#home .takes14{display:flex;align-items:center;gap:18px;color:white}
+#home #clipName{font-size:.91rem;font-weight:465;letter-spacing:-.01em;color:inherit}
+#home .takes14 .chapters{position:static;width:auto;display:flex;gap:5px;margin:0;transform:none}
+#home .takes14 .chapters button{position:relative;display:block;aspect-ratio:auto;width:clamp(38px,3.65vw,68px);min-width:0;height:44px;background:transparent;border:0;border-radius:0;outline:none;opacity:1;padding:0;transform:none}
+#home .takes14 .chapters button:before,#home .takes14 .chapters button:after{content:"";position:absolute;height:3px;top:calc(50% - 1.5px);left:0;background:#ffffff59;width:100%;border-radius:9px}
+#home .takes14 .chapters button:after{background:#fff;width:0}
+#home .takes14 .chapters button[aria-pressed=true]:before{background:#ffffffad}
+#home .takes14 .chapters button[aria-pressed=true]:after{width:max(14%,var(--time14,0%));transition:width .22s linear}
+#home .takes14 .chapters button:hover:before{background:#fff}
+#home .takes14 .chapters button:focus-visible{outline:2px solid white;outline-offset:1px}
+#craft14{margin:0 var(--gutter);padding:clamp(50px,5vw,104px) 0 0;color:var(--carbon);scroll-margin-top:0}
+.lead14,.switch14,.start14{display:flex;align-items:center}
+.lead14,.start14{justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lead14{margin-bottom:clamp(24px,2.55vw,52px)}
+#craft14 h2,#quote12 .start14 h2{font-size:clamp(2rem,3.55vw,5.3rem);font-weight:470;line-height:1.07;letter-spacing:-.055em;margin:0}
+.switch14{background:#f0f0ed;border-radius:99px;padding:5px;gap:1px}
+.switch14 button{font-size:clamp(.94rem,1.08vw,1.27rem);font-weight:475;min-height:44px;padding:0 1.32em;border-radius:90px;color:#494b48;letter-spacing:-.02em;transition:background .22s,color .22s}
+.switch14 button:hover{background:#deded9}
+.switch14 button[aria-selected=true]{background:#242624;color:white}
+.feature14{display:grid;grid-template-columns:54% 46%;background:#f5f4f0;overflow:hidden;border-radius:19px}
+.feature14 figure{margin:0;position:relative;min-height:clamp(414px,35.5vw,790px);background:#46331e}
+.feature14 img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 48%;inset:0}
+#craftItem1 img{object-position:center 82%}
+#craftItem2 img{object-position:center 27%}
+#craftItem3 img{object-position:50% 43%}
+.feature14 figcaption{position:absolute;left:22px;bottom:22px;font-size:.87rem;font-weight:450;letter-spacing:-.005em;line-height:1.25;background:#1b1a17a1;backdrop-filter:blur(12px);border-radius:30px;padding:9px 15px;color:#fff}
+.text14{align-self:center;padding:clamp(30px,4.1vw,94px)}
+.index14{font-size:.85rem;letter-spacing:.12em;color:#82572e;font-variant-numeric:tabular-nums;font-weight:540}
+#craft14 .text14 h3{font-size:clamp(2rem,2.9vw,4rem);font-weight:485;line-height:1.08;letter-spacing:-.041em;margin:25px 0 21px;max-width:17ch;text-wrap:balance}
+#craft14 .text14 p,.evidence14 p{font-size:clamp(1rem,1.22vw,1.52rem);font-weight:415;line-height:1.5;color:#494c48;margin:0 0 14px;letter-spacing:-.014em;text-wrap:pretty}
+#craft14 a,.start14>a{display:inline-flex;align-items:center;gap:8px;font-weight:520;letter-spacing:-.02em;font-size:clamp(1rem,1.16vw,1.4rem);color:var(--carbon);min-height:44px}
+#craft14 a:hover,.start14>a:hover{color:#8e5726}
+#craft14 a svg,.start14>a svg{width:1.15em;height:1.15em;transition:transform .2s}
+#craft14 a:hover svg,.start14>a:hover svg{transform:translateX(4px)}
+.evidence14{padding:clamp(34px,3.8vw,82px) 0;display:grid;grid-template-columns:45% 55%;border-bottom:1px solid var(--hair)}
+#craft14 .evidence14 h3{font-size:clamp(1.75rem,2.5vw,3.5rem);letter-spacing:-.045em;line-height:1.12;margin:0;max-width:15ch;font-weight:470}
+#craft14 .evidence14 p{margin:0;max-width:55ch}
+#craft14 .evidence14 a{display:flex;width:max-content;margin-top:7px}
+#quote12 .start14{margin:12px 0 clamp(25px,3vw,66px)}
+@media(max-width:1000px){
+ body .landing12 #home{min-height:clamp(652px,80svh,924px)}
+ body .landing12 #home .hero-main{padding-top:115px;padding-bottom:124px}
+ html[lang] body .landing12 #home .hero-main h1{font-size:8.6vw}
+ .lead14{align-items:flex-start;flex-direction:column}
+ .feature14{grid-template-columns:47% 53%}
+ .switch14 button{font-size:.95rem}
+ #craft14 .text14 h3{font-size:2rem}
+ .evidence14{grid-template-columns:38% 58%;gap:4%}
+}
+@media(max-width:730px){
+ body[data-page=index] .kb-head .kb-brand img.signature13{width:clamp(128px,38.5vw,182px)}
+ body:has(.landing12:not([hidden])) .kb-head.top{height:73px}
+ body .landing12 #home{min-height:clamp(595px,84svh,770px);align-items:end}
+ body .landing12 #home::before{background:linear-gradient(0deg,#110c09cb 0%,#140e0ab5 37%,#170e0570 63%,#120b0525 82%,#0a0704b5 100%)}
+ body .landing12 #home #cinema>*{object-position:58% 50%}
+ body .landing12 #home .hero-main{padding:130px var(--gutter) 112px;align-self:end;container-type:normal}
+ body .landing12 #home .location12{font-size:clamp(.85rem,3.34vw,1rem);max-width:26ch;gap:6px;text-wrap:balance}
+ body .landing12 #home .hero-main h1,html[lang] body .landing12 #home .hero-main h1{font-size:clamp(38px,11.05vw,72px);line-height:1.03;margin:19px 0 16px;letter-spacing:-.058em}
+ body .landing12 #home .promise14{font-size:1rem;line-height:1.42;max-width:28em}
+ body .landing12 #home .hero-actions{display:flex;gap:8px;margin:25px 0 0}
+ body .landing12 #home .hero-actions a.btn{width:auto;flex:1;gap:7px;padding:8px 7px;font-size:clamp(.86rem,3.63vw,1.08rem);min-height:49px}
+ body .landing12 #home .film-footer{bottom:24px}
+ body .landing12 #home .meet9{gap:10px}
+ body .landing12 #home .portrait11{width:39px;height:39px}
+ body .landing12 #home .signature14{font-size:.88rem}
+ body .landing12 #home .signature14 small{font-size:.73rem}
+ body .landing12 #home .player{gap:6px}
+ #home #clipName,#home .takes14{display:none}
+ #craft14{padding-top:38px}
+ .lead14{gap:19px;margin-bottom:19px}
+ .switch14{display:grid;width:100%;grid-template-columns:auto auto auto auto;gap:0;padding:4px}
+ .switch14 button{padding:0 .45em;min-height:40px;font-size:clamp(.81rem,3.33vw,1rem);letter-spacing:-.025em;line-height:1.13}
+ .feature14{display:flex;flex-direction:column;border-radius:15px}
+ .feature14 figure{min-height:0;aspect-ratio:1.52}
+ .feature14 figcaption{font-size:.75rem;left:14px;bottom:14px;padding:8px 12px}
+ .text14{padding:25px 21px 21px}
+ #craft14 .text14 h3{font-size:1.7rem;margin:14px 0;max-width:unset;text-wrap:pretty}
+ #craft14 .text14 p,.evidence14 p{font-size:.98rem}
+ .evidence14{grid-template-columns:1fr;gap:16px;padding:34px 0 22px}
+ #craft14 .evidence14 h3{font-size:1.7rem;max-width:none;text-wrap:balance}
+ #quote12 .start14{margin:12px 0 18px;align-items:start;flex-direction:column;gap:4px}
+}
+@media(max-width:360px){
+ body[data-page=index] .kb-head .kb-brand img.signature13{width:120px}
+ body .landing12 #home .hero-actions a.btn{font-size:.84rem;padding:8px 4px;gap:4px}
+ body .landing12 #home .hero-main{padding-top:104px;padding-bottom:100px}
+ .switch14 button{font-size:.76rem;padding:0 .25em}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .takes14 .chapters button[aria-pressed=true]:after,.switch14 button,#craft14 a svg,.start14>a svg{transition:none}
+}

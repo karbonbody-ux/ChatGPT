@@ -84,8 +84,8 @@
  window.addEventListener('kb:change',render);render();
  function route(initial=false){
    const hash=location.hash.slice(1);
-   const target=el(hash==='xray'?'studio':hash);
-   const view=(hash.startsWith('family=')?el('my-home'):target)?.closest('.view12');
+   const target=el(hash.startsWith('family=')?'my-home':hash==='xray'?'studio':hash);
+   const view=target?.closest('.view12');
    const wasOpen=landing.hidden;
    if(view){
      for(let ancestor=target.parentElement;ancestor && ancestor!==view;ancestor=ancestor.parentElement){

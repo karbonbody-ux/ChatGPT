@@ -42,7 +42,7 @@ test('полный комплект русских и английских ст�
     const file = 'media/' + asset + '.webp';
     assert(files.has(file), file);
   }
-  assert(files.has('media/home.mp4'));
+  assert(files.has('media/workshop14.mp4'));
   assert.equal(projects.length, 14);
 });
 
@@ -156,7 +156,7 @@ test('обе версии содержат план, смету, избранн�
     assert.match(home, /src="\/board6\.js"/);
     assert.match(home, /href="game\.html"/);
     assert.match(home, /href="passport\.html"/);
-    assert.match(home, /poster="\/media\/dusk6\.webp"/);
+    assert.match(home, /poster="\/media\/stage14-0\.webp"/);
     const estimate = page('ceny');
     assert.match(estimate, /name="limit"/);
     assert.match(estimate, /data-g="delta"/);
@@ -321,10 +321,18 @@ test('в истории дома можно предварительно про�
 });
 
 test('Главная, отправка писем и настройки гостевого режима', () => {
-  assert.match(read('index.html'),/Интеллектуальная<br>\s*<span>ручная работа\./);
-  assert.match(read('en/index.html'),/Intelligent<br>\s*<span>handcraft\./);
+  assert.match(read('index.html'),/Ценность дома<br>\s*<span>— внутри\./);
+  assert.match(read('en/index.html'),/A home’s value<br>\s*<span>is in the details\./);
   for (const prefix of ['','en/']) {
-    assert.match(read(prefix+'index.html'),/novitskiy-wordmark-dark.svg/);
+    const home = read(prefix+'index.html');
+    assert.match(home,/novitskiy-(logo|wordmark)-dark.svg/);
+    assert.ok(home.indexOf('id="craft14"')>0 && home.indexOf('id="craft14"') < home.indexOf('id="quote12"'));
+    assert.equal((home.match(/role="tab" id="craftTab/g)||[]).length,4);
+    for(const n of [1,2,3,4]) {
+      assert.ok(home.includes('aria-controls="craftItem'+n+'"'));
+      assert.ok(home.includes('id="craftItem'+n+'"'));
+      assert.ok(files.has('media/stage14-'+(n-1)+'.webp'));
+    }
     assert.ok(read(prefix+'cart.html').includes('i@nowitsky.ru'));
   }
   assert.match(read('assets/js/main.js'), /mailto:/);

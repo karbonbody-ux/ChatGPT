@@ -13,21 +13,22 @@ const finish=()=>status.color==='graphite'?'Graphite':'Larch';
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 
 const film=$('#film'),still=$('#still'),play=$('#playBtn'),seek=$('#seek');
-const cuts=$$('.chapters button'),scenes=['dusk6','pencil6','forest6','inside6'];
+const cuts=$$('.chapters button'),scenes=['stage14-0','stage14-1','stage14-2','stage14-3'];
 let current=0,wantsPlay=!motion.matches&&!navigator.connection?.saveData,unavailable=false,inView=true;
 function timeStamp(t){return '00:'+String(Math.floor(t)).padStart(2,'0')}
 function position(t){
- const index=t>=30?3:t>=24?2:t>=12?1:0;
+ const index=Math.min(3,Math.floor(t/3));
  if(index!==current||!$('#clipName').dataset.ready){
    current=index;
    const title=cuts[current].getAttribute('aria-label');
-   still.src=imgPath(scenes[current]);still.alt='Rendering · '+title;
+   still.src=imgPath(scenes[current]);still.alt=title;
    $('#pins').hidden=current!==0;
    $('#clipName').textContent=title;$('#clipName').dataset.ready='1';
    cuts.forEach((c,i)=>toggle(c,i===current));
  }
- seek.value=t;seek.style.setProperty('--progress',(t/36*100)+'%');
- $('#timer').textContent=timeStamp(t)+' / 00:36';
+ cuts[current].style.setProperty('--time14',(Math.min(1,t/3-current)*100)+'%');
+ seek.value=t;seek.style.setProperty('--progress',(t/12*100)+'%');
+ $('#timer').textContent=timeStamp(t)+' / 00:12';
 }
 function playerUI(){
  const paused=film.paused;
@@ -36,11 +37,11 @@ function playerUI(){
 }
 function start(){
  if(!inView||unavailable||document.hidden||!wantsPlay||$('dialog[open]'))return;
- if(!film.hasAttribute('src')){film.src='/media/home.mp4';film.muted=true}
+ if(!film.hasAttribute('src')){film.src='/media/workshop14.mp4';film.muted=true}
  film.play().catch(err=>{if(err.name!=='AbortError')wantsPlay=false;playerUI()});
 }
 function jump(t){
- t=Math.min(t,35.92);position(t);
+ t=Math.min(t,11.96);position(t);
  if(film.readyState>=1){film.currentTime=t;return}
  still.hidden=false;
  if(film.hasAttribute('src'))film.currentTime=t;
@@ -61,7 +62,11 @@ play.onclick=()=>{
  if(!wantsPlay){film.pause();return}
  const t=+seek.value;start();if(t>0&&film.readyState<1)film.currentTime=t;
 };
-cuts.forEach(btn=>btn.onclick=()=>jump(Number(btn.dataset.sec)));
+cuts.forEach(btn=>btn.onclick=()=>{
+ const t=Number(btn.dataset.sec);
+ jump(t);
+ if(unavailable || !film.hasAttribute('src'))still.hidden=false;
+});
 seek.oninput=()=>jump(+seek.value);
 new IntersectionObserver(([e])=>{inView=e.isIntersecting && e.intersectionRatio>=0.25;syncVideo()},{threshold:[0,.25]}).observe($('#home'));
 motion.addEventListener('change',e=>{if(e.matches){wantsPlay=false;film.pause()}});
@@ -176,7 +181,7 @@ function openCutaway(){
  if(location.hash!=='#xray')return;
  changeView('xray');
  const chosen=new URLSearchParams(location.search).get('layer');
- if(chosen==='7'||chosen==='4')activateLayer(Number(chosen)-1);
+ if(/^[1-9]$/.test(chosen||''))activateLayer(Number(chosen)-1);
  $('#studio').scrollIntoView({behavior:'instant'});
 }
 openCutaway();
