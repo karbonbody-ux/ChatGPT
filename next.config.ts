@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/index.html" },
+        // The previous configurator stays available at /index.html for saved plans.
+        { source: "/", destination: "/dom.html" },
         { source: "/en/", destination: "/en/index.html" },
         { source: "/en", destination: "/en/index.html" },
       ],

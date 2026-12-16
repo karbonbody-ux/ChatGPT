@@ -10,5 +10,5 @@ export default async function Home({ searchParams }: {
     if (value === undefined) continue;
     for (const item of Array.isArray(value) ? value : [value]) query.append(key, item);
   }
-  redirect("/index.html" + (query.size ? "?" + query.toString() : ""));
+  redirect("/dom.html" + (query.size ? "?" + query.toString() : ""));
 }

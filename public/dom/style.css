@@ -28,10 +28,8 @@ h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
 .top,.base,.brand,.top nav,.top nav button,.actions,.link,.button,.round,.dialogTop,.entry,.homeGo,.tools,.tools button{display:flex;align-items:center}
 .top,.base,.dialogTop,.entry,.homeGo{justify-content:space-between}
 .top{height:var(--mast)}
-.brand{gap:13px;width:max-content}
-.brand .icon{width:43px;height:43px;stroke-width:2.5}
-.brand span{font-weight:700;font-size:1.54rem;letter-spacing:.08em;line-height:1.06;text-transform:uppercase}
-.brand small{display:block;text-transform:none;font-size:.72rem;line-height:1.3;font-weight:400;letter-spacing:-.016em;margin-top:5px}
+.brand{width:clamp(190px,15vw,228px);min-width:0}
+.brand img{display:block;width:100%;height:auto}
 .top nav{gap:clamp(18px,2.85vw,46px)}
 .top nav button,.button,.link,.round,.homeGo{font-weight:700;font-size:.925rem;letter-spacing:-.02em;gap:9px;min-height:44px}
 #count{min-width:21px;height:21px;background:var(--copper);padding:0 5px;border-radius:12px;font:700 .75rem/21px Manrope;color:#fff}
@@ -201,18 +199,16 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .row>span{font-size:.625rem;letter-spacing:.08em}
  .calc{grid-template-columns:1fr;gap:22px}
  .base{gap:14px;font-size:.85rem}
- .base .brand span{font-size:1.2rem}
- .base .brand small{font-size:.65rem}
+ .base .brand{width:164px}
  .view{grid-template-columns:1fr 236px}
  .info{padding:16px}
  .info .legend li{font-size:.83rem}
 }
 @media(max-width:760px){
  :root{--side:clamp(18px,5vw,36px);--mast:66px}
- .top .brand{gap:7px}
- .top .brand span{font-size:clamp(.87rem,3.9vw,1.26rem);letter-spacing:.045em}
- .top .brand small,.top nav .button .icon{display:none}
- .top .brand .icon{width:29px;height:29px}
+ .top .brand{width:clamp(124px,38.5vw,182px)}
+ .top nav{flex:none}
+ .top nav .button .icon{display:none}
  .top nav{gap:4px}
  .top nav button:not(.button){position:relative;width:38px;justify-content:center}
  #count{position:absolute;top:0;right:-1px;min-width:16px;height:16px;font-size:.65rem;line-height:16px;padding:0 3px}
@@ -262,7 +258,7 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  #master .actions{margin-top:20px}
  .base{display:grid;grid-template-columns:1fr auto;gap:24px 10px;padding-block:30px}
  .base .round{grid-area:1/2;justify-self:end}
- .base .brand{gap:10px}
+ .base .brand{width:172px}
  .places,.hotline{font-size:.789rem}
  .hotline{text-align:right;gap:0}
  #viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
@@ -286,14 +282,13 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .chapterList a{font-size:.81rem;gap:7px}
 }
 @media(max-width:355px){
- .top .brand .icon{width:24px}
- .top .brand span{font-size:.77rem}
+ .top .brand{width:120px}
  .top nav .button{font-size:.7rem;padding:0 8px}
  .actions .link{font-size:.78rem}
  .actions{gap:8px}
  .legend,.info .legend{grid-template-columns:1fr}
  .places,.hotline{font-size:.72rem}
- .brand{gap:6px}
+ .base .brand{width:146px}
 }
 @media(min-aspect-ratio:19/10) and (min-width:761px){
  .coverTitle{padding-bottom:clamp(22px,2.4vw,56px)}

@@ -3,29 +3,38 @@
 import fs from 'node:fs'
 import {chapters,questions} from '../public/dom/story.js'
 const target=new URL('../public/dom.html',import.meta.url)
+const siteOrigin=new URL(process.env.NOWITSKY_SITE_URL || 'https://chat-gpt-bice-rho.vercel.app/').origin
 const header=`<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Новицкий — каркасные дома в Ульяновске и Подмосковье</title>
+<title>Новицкий. Интеллектуальная ручная работа.</title>
 <meta name="description" content="Александр Новицкий и его бригада строят индивидуальные каркасные дома. Посмотрите, что скрыто за отделкой, сравните две сметы и подготовьте вопросы к встрече.">
 <meta name="theme-color" content="#faf9f6">
-<meta property="og:title" content="Новицкий. Дом для жизни. С расчётом на годы.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${siteOrigin}/">
+<link rel="alternate" hreflang="ru" href="${siteOrigin}/">
+<link rel="alternate" hreflang="en" href="${siteOrigin}/en/">
+<link rel="alternate" hreflang="x-default" href="${siteOrigin}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Новицкий">
+<meta property="og:url" content="${siteOrigin}/">
+<meta property="og:title" content="Новицкий. Интеллектуальная ручная работа.">
 <meta property="og:description" content="Как устроен каркасный дом, как сверить смету и на чём можно сэкономить. Разбираем узлы вместе с Александром Новицким.">
-<meta property="og:image" content="./dom/art/master.webp">
-<link rel="icon" href="./dom/logo.svg" type="image/svg+xml">
+<meta property="og:image" content="${siteOrigin}/dom/art/master.webp">
+<link rel="icon" href="./brand/logo.svg" type="image/svg+xml">
 <link rel="preload" href="./dom/art/master.webp" as="image" fetchpriority="high">
 <link rel="preload" href="./dom/art/Lora_400Regular.woff" type="font/woff" crossorigin as="font">
 <link rel="stylesheet" href="./dom/style.css">
 <link rel="stylesheet" href="./dom/contact.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Новицкий","slogan":"Интеллектуальная ручная работа","founder":{"@type":"Person","name":"Александр Новицкий"},"telephone":"+78422424537","email":"i@nowitsky.ru","areaServed":["Ульяновск","Ульяновская область","Москва","Московская область"],"description":"Строительство индивидуальных каркасных домов, террас и пристроек."}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"${siteOrigin}/#company","name":"Новицкий","alternateName":["Nowitsky"],"slogan":"Интеллектуальная ручная работа.","url":"${siteOrigin}/","logo":"${siteOrigin}/brand/novitskiy-logo-dark.svg","founder":{"@type":"Person","name":"Александр Новицкий"},"telephone":"+78422424537","email":"i@nowitsky.ru","areaServed":["Ульяновск","Ульяновская область","Москва","Московская область"],"description":"Строительство индивидуальных каркасных домов, террас и пристроек."}
 </script>
 </head>
 <body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<symbol id="i-house" viewBox="0 0 48 48"><path d="M3 44V17L24 2l21 15v27M14 44V18m20 26V18M14 30h20" stroke-width="3.8" stroke-linecap="butt"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
@@ -57,7 +66,7 @@ const sheets=[
 ]
 const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`
 const two=n=>String(n).padStart(2,'0')
-const logo=`<a class="brand" href="#nachalo" aria-label="Новицкий. В начало">${icon('house')}<span>Новицкий<small>Интеллектуальная ручная работа</small></span></a>`
+const logo=tone=>`<a class="brand" href="#nachalo" aria-label="Новицкий. В начало"><img src="./brand/novitskiy-logo-${tone}.svg" alt="Новицкий. Интеллектуальная ручная работа." width="412" height="104"></a>`
 const call=(label='Обсудить дом')=>`<button type="button" class="button ink" data-dialog="contact">${label}${icon('link')}</button>`
 const close=`<button type="button" class="round" data-close aria-label="Закрыть">${icon('close')}</button>`
 const menus=chapters.map((c,i)=>`<a href="#${c.slug}"><span class="num">${two(i+1)}</span><span>${c.short}</span></a>`).join('')
@@ -123,7 +132,7 @@ if(ids.length!==questions.length || questions.some(q=>!ids.includes(q.id)))throw
 const html=header+`
 <a class="skip" href="#content">К содержанию</a>
 <header class="mast"><div class="wrap top">
- ${logo}
+ ${logo('dark')}
  <nav aria-label="Навигация по странице">
  <button type="button" data-dialog="contents" aria-label="Оглавление">${icon('menu')}<span>Главы</span></button>
  <button type="button" data-dialog="questions" aria-label="Мои вопросы">${icon('save')}<span>Мои вопросы</span><b id="count" hidden>0</b></button>
@@ -143,7 +152,7 @@ const html=header+`
  ${chapters.map(chapter).join('')}
 </main>
 <footer><div class="wrap base">
- ${logo}<div class="places">Ульяновск и область<br>Москва и Подмосковье</div>
+ ${logo('light')}<div class="places">Ульяновск и область<br>Москва и Подмосковье</div>
  <div class="hotline"><a href="tel:+78422424537">+7 8422 42-45-37</a><a href="mailto:i@nowitsky.ru">i@nowitsky.ru</a></div>
  <a class="round" href="#nachalo" aria-label="Вернуться наверх">${icon('up')}</a>
 </div></footer>

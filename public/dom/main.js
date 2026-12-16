@@ -152,8 +152,16 @@ for(const det of all('.item'))det.addEventListener('toggle',()=>{
  find('[data-openall]',root).textContent=find('details:not([open])',root)?'Раскрыть все':'Свернуть все'
 })
 const oldLinks={otdelka:'ustroystvo','detal-34':'master','detal-35':'master','detal-36':'master','detal-33':'master',semya:'master'}
+// Links from the earlier site and shared plans still need its configurator.
+// Only redirect known section identifiers from the root, leaving the guide intact.
+const previousSections=new Set('craft14 quote12 renovate capital season brief studio principles built xray my-home ownership homeStory11 care about facade9 growth11 extensions years7teaser game6call packages check10 challenge10 process12 ideas6'.split(' '))
 function restoreAnchor(){
- const id=location.hash.slice(1),node=document.getElementById(oldLinks[id]||id)
+ const id=location.hash.slice(1)
+ if(location.pathname==='/'&&(previousSections.has(id)||/^family=[a-zA-Z0-9+/]{2,1600}$/.test(id))){
+  location.replace('/index.html'+location.search+location.hash)
+  return
+ }
+ const node=document.getElementById(oldLinks[id]||id)
  if(!node)return
  if(node.matches('details'))node.open=true
  if(oldLinks[id]||node.matches('details'))requestAnimationFrame(()=>node.scrollIntoView())
