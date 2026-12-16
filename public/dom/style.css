@@ -58,11 +58,23 @@ h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
 .chapterList a{display:flex;align-items:baseline;gap:clamp(9px,1vw,20px);padding:9px 0;font-weight:700;letter-spacing:-.025em;font-size:clamp(.9rem,1.19vw,1.18rem);white-space:nowrap}
 .chapterList a+a:before{content:'';width:1px;align-self:center;height:24px;background:var(--line);margin-right:clamp(8px,2.2vw,40px)}
 .num{letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.chapter{padding-block:clamp(64px,7vw,122px);border-bottom:1px solid var(--line);scroll-margin-top:-17px}
-.chapterHead{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:var(--gap)}
-.chapterIntro h2{margin:20px 0}
-.chapterIntro p{max-width:34em}
-.chapterHead img{width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;border-radius:4px}
+/* Full-width title plates. Only the reading area is constrained to the text grid. */
+.chapter{padding-bottom:clamp(64px,7vw,122px);scroll-margin-top:-23px}
+.chapterHead{position:relative;isolation:isolate;background:#1d140e;color:#fffbf4;display:grid;align-items:end;min-height:52vw;min-height:clamp(40vw,min(85svh,100svh - var(--mast) - 1px),54vw)}
+.chapterHead img,.chapterHead:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--subject,50% 50%);z-index:-2}
+.chapterHead:after{content:"";z-index:-1;background:linear-gradient(to top,rgba(17,10,5,.88),rgba(20,12,7,.48) 21%,transparent 47%),radial-gradient(ellipse 78% 49% at 0% 100%,rgba(16,9,5,.69),transparent)}
+#ustroystvo{--subject:58% 0%}
+#raznica{--subject:58% 46%}
+#smeta{--subject:61% 14%}
+#economy{--subject:72% 9%}
+#master{--subject:81% 0%}
+.coverTitle{margin-block:auto 0;padding-block:2.6vw clamp(33px,3.8vw,70px)}
+.coverTitle .tag{color:#fff4df;margin-bottom:clamp(12px,1.2vw,22px)}
+.coverTitle h2{font-size:clamp(42px,5vw,82px);max-width:18em;letter-spacing:-.046em;line-height:1.07}
+#raznica .coverTitle h2{max-width:13em}
+.chapterIntro{padding-block:clamp(30px,3.4vw,62px);border-bottom:1px solid var(--line)}
+.chapterIntro p{font-size:clamp(1.15rem,1.6vw,1.56rem);max-width:42em;line-height:1.52;letter-spacing:-.025em;color:var(--ink)}
+.chapterIntro+.lesson{margin-top:clamp(36px,4.2vw,72px)}
 .lesson{display:grid;grid-template-columns:1.09fr 1fr;gap:var(--gap);align-items:start;margin-top:clamp(50px,5.7vw,96px)}
 .lesson+.lesson{padding-top:clamp(52px,5.7vw,96px);border-top:1px solid var(--line)}
 .lessonText{padding-top:10px}
@@ -104,9 +116,10 @@ label.pair{cursor:pointer}
 .pair input{accent-color:var(--copper);width:20px;height:20px;margin:0;flex:none}
 .total{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;font-weight:700}
 .calc #result{margin-top:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:700;color:var(--copper);font-size:.95rem}
-#master{border-bottom:0}
-#master .actions{margin-top:28px}
-#master img{aspect-ratio:1.36;object-position:76% 50%}
+#master{padding-bottom:0}
+#master .chapterIntro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);border:none}
+#master .chapterIntro p{max-width:34em}
+#master .actions{flex:none}
 .base{gap:22px;padding-block:42px}
 footer{background:#262320;color:#fffaf2;font-size:.955rem}
 .hotline{display:grid;gap:6px}
@@ -160,7 +173,8 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .chapterList a{font-size:.94rem}
  .welcome #alexander{max-width:96%}
  .opening{grid-template-columns:48% 52%}
- .chapterIntro h2{font-size:3.75vw}
+ #master .chapterIntro{display:block}
+ #master .actions{margin-top:25px}
  .legend{gap:9px}
  .calc{grid-template-columns:1fr 1.25fr}
 }
@@ -177,10 +191,7 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .actions .link{font-size:.85rem}
  .chapterList a+a:before{display:none}
  .chapterList a{font-size:.875rem;gap:6px}
- .chapterHead{grid-template-columns:1fr 1fr}
- .chapterIntro h2{font-size:2.18rem}
- .chapterIntro .tag{font-size:.7rem}
- .chapterIntro p{font-size:1rem}
+ .chapterHead{min-height:min(59vw,max(40vw,100svh - var(--mast) - 1px))}
  .lesson{grid-template-columns:1fr 1fr}
  .lessonText{padding-top:0}
  .legend{grid-template-columns:1fr}
@@ -215,11 +226,16 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .chapterList{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:7px;padding-block:18px}
  .chapterList a{gap:10px;min-height:40px;white-space:normal;padding:0}
  .chapterList a:last-child{grid-column:1/3}
- .chapter{padding-block:50px}
- .chapterHead,.lesson{display:flex;flex-direction:column;align-items:stretch;gap:26px}
- .chapterHead img{aspect-ratio:1.7}
- .chapterIntro h2{font-size:clamp(2.12rem,8.75vw,3.125rem);margin-block:15px}
- .chapterIntro p{line-height:1.61}
+ .chapter{padding-bottom:50px}
+ .chapterHead{min-height:clamp(360px,96vw,510px)}
+ .chapterHead img{height:100%;max-height:78vw;object-position:var(--subject)}
+ .chapterHead:after{background:linear-gradient(to top,#1d140e 0 max(0%,100% - 78vw),rgba(26,15,8,.83) 28%,transparent 59%)}
+ .coverTitle{padding:32px 0 28px}
+ .coverTitle h2{font-size:clamp(2rem,8.75vw,3.4rem);max-width:13em}
+ .coverTitle .tag{margin-bottom:10px}
+ .chapterIntro{padding-block:26px}
+ .chapterIntro p{font-size:1.055rem;line-height:1.61}
+ .lesson{display:flex;flex-direction:column;align-items:stretch;gap:26px}
  .lesson,.lesson+.lesson{margin-top:40px}
  .lesson+.lesson{padding-top:40px}
  .lessonText{display:contents}
@@ -243,7 +259,6 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .calc p{font-size:1rem}
  .offers{padding:15px}
  .pair{font-size:.88rem;gap:8px}
- #master img{order:-1}
  #master .actions{margin-top:20px}
  .base{display:grid;grid-template-columns:1fr auto;gap:24px 10px;padding-block:30px}
  .base .round{grid-area:1/2;justify-self:end}
@@ -280,11 +295,22 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .places,.hotline{font-size:.72rem}
  .brand{gap:6px}
 }
+@media(min-aspect-ratio:19/10) and (min-width:761px){
+ .coverTitle{padding-bottom:clamp(22px,2.4vw,56px)}
+ .coverTitle h2{font-size:clamp(34px,4.6vw,78px)}
+ #smeta{--subject:61% 37%}
+ #economy{--subject:72% 21%}
+}
 @media print{
  .mast,.opening picture,.chapterList,.actions,.round,.ask button,.row,footer,dialog{display:none!important}
  .wrap{width:100%}
  .chapter,.lesson,.chapterHead,.opening{display:block;padding:15px 0;margin:0}
- .chapterHead img{max-width:50%;margin:15px auto}
+ .chapter .chapterHead{background:white;color:black;min-height:auto}
+ .chapterHead:after{display:none}
+ .chapterHead img{position:static;max-width:50%;height:auto;margin:15px auto}
+ .coverTitle{padding:0}
+ .coverTitle .tag{color:black}
+ .coverTitle h2{font-size:30pt}
  .sheet{position:static;break-inside:avoid;max-width:70%;margin:15px auto}
  .item{break-inside:avoid}
  .item:not([open]) .answer{display:block}

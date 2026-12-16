@@ -44,8 +44,8 @@
  <button type="button" class="button ink" data-dialog="contact">Обсудить дом<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></nav>
  </div><div id="readbar"></div>
 </header>
-<main id="nachalo" class="wrap">
- <div class="opening" id="chertezh">
+<main id="nachalo">
+ <div class="wrap opening" id="chertezh">
   <div class="welcome"><p class="tag line">Каркасные дома</p>
    <h1>Дом для жизни.<br>С расчётом <br>на&nbsp;годы.</h1>
    <p id="alexander">Я Александр Новицкий. Вместе со своей бригадой строю индивидуальные каркасные дома. Покажу, во что стоит вложиться сразу и что можно оставить на потом.</p>
@@ -53,16 +53,20 @@
   </div>
   <picture><img src="./dom/art/master.webp" alt="Деревянный персонаж Александра за верстаком с чертежом дома" width="1672" height="941" fetchpriority="high"></picture>
  </div>
- <nav id="content" class="chapterList" aria-label="Пять глав"><a href="#ustroystvo"><span class="num">01</span><span>Устройство дома</span></a><a href="#raznica"><span class="num">02</span><span>Разница в цене</span></a><a href="#smeta"><span class="num">03</span><span>Смета</span></a><a href="#economy"><span class="num">04</span><span>Экономия</span></a><a href="#master"><span class="num">05</span><span>Разговор с мастером</span></a></nav>
+ <nav id="content" class="wrap chapterList" aria-label="Пять глав"><a href="#ustroystvo"><span class="num">01</span><span>Устройство дома</span></a><a href="#raznica"><span class="num">02</span><span>Разница в цене</span></a><a href="#smeta"><span class="num">03</span><span>Смета</span></a><a href="#economy"><span class="num">04</span><span>Экономия</span></a><a href="#master"><span class="num">05</span><span>Разговор с мастером</span></a></nav>
  <section class="chapter" id="ustroystvo">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава 01 / 05</span>
-    <h2>Как устроен каркасный дом</h2><p>Каркас — это несущая часть дома. Деревянные стойки и балки держат вес крыши и перекрытий. Между стойками укладывают утеплитель. Разберём на примере окна, как стена выдерживает нагрузку и сохраняет тепло.</p>
+  <header class="chapterHead">
+   <img src="./dom/art/model.webp" width="1672" height="941" alt="Александр держит деревянный макет дома с открытыми стенами." loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава 01 / 05</span>
+    <h2>Как устроен каркасный дом</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>Каркас — это несущая часть дома. Деревянные стойки и балки держат вес крыши и перекрытий. Между стойками укладывают утеплитель. Разберём на примере окна, как стена выдерживает нагрузку и сохраняет тепло.</p>
     
    </div>
-   <img src="./dom/art/model.webp" width="900" height="506" alt="Александр держит деревянный макет дома с открытыми стенами." loading="lazy">
-  </div>
-  <article class="lesson" id="list-1" aria-labelledby="name-0">
+   <article class="lesson" id="list-1" aria-labelledby="name-0">
   <figure class="sheet">
    <figcaption><div><span class="tag">Узел 01</span><h4>Каркас оконного проёма</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «Каркас оконного проёма»"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
@@ -166,15 +170,20 @@
  </details></div>
   </div>
  </article>
+  </div>
  </section><section class="chapter" id="raznica">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава 02 / 05</span>
-    <h2>Почему похожие дома стоят по-разному</h2><p>В двух предложениях написано «каркас из доски». В одном указаны сорт, размеры и влажность древесины. В другом есть только объём. Пока не уточним остальное, непонятно, за что мы платим.</p>
+  <header class="chapterHead">
+   <img src="./dom/art/saw.webp" width="1672" height="941" alt="Мастер размечает доску по угольнику перед резом." loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава 02 / 05</span>
+    <h2>Почему похожие дома стоят по-разному</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>В двух предложениях написано «каркас из доски». В одном указаны сорт, размеры и влажность древесины. В другом есть только объём. Пока не уточним остальное, непонятно, за что мы платим.</p>
     
    </div>
-   <img src="./dom/art/saw.webp" width="900" height="506" alt="Мастер размечает доску по угольнику перед резом." loading="lazy">
-  </div>
-  <article class="lesson" id="list-3" aria-labelledby="name-2">
+   <article class="lesson" id="list-3" aria-labelledby="name-2">
   <figure class="sheet">
    <figcaption><div><span class="tag">Узел 03</span><h4>Опора балки перекрытия</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «Опора балки перекрытия»"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
@@ -244,15 +253,20 @@
  </details></div>
   </div>
  </article>
+  </div>
  </section><section class="chapter" id="smeta">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава 03 / 05</span>
-    <h2>Что входит в цену окна</h2><p>Окно привезли, поставили, створка открывается. А кто закроет шов с улицы и отделает стену вокруг рамы? По одному окну легко понять, что проверить во всей смете.</p>
+  <header class="chapterHead">
+   <img src="./dom/art/pencil.webp" width="1672" height="941" alt="За рабочим столом Александр отмечает окно на чертеже фасада." loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава 03 / 05</span>
+    <h2>Что входит в цену окна</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>Окно привезли, поставили, створка открывается. А кто закроет шов с улицы и отделает стену вокруг рамы? По одному окну легко понять, что проверить во всей смете.</p>
     
    </div>
-   <img src="./dom/art/pencil.webp" width="900" height="506" alt="За рабочим столом Александр отмечает окно на чертеже фасада." loading="lazy">
-  </div>
-  <article class="lesson" id="list-4" aria-labelledby="name-3">
+   <article class="lesson" id="list-4" aria-labelledby="name-3">
   <figure class="sheet">
    <figcaption><div><span class="tag">Узел 04</span><h4>Низ оконного блока</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «Низ оконного блока»"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
@@ -318,15 +332,20 @@
   <p role="status" id="result">Разница 25 000 ₽. В смете А пока нет двух работ.</p>
  </div>
 </aside>
+  </div>
  </section><section class="chapter" id="economy">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава 04 / 05</span>
-    <h2>На чём можно сэкономить</h2><p>Сначала я предлагаю расставить мебель на плане и пройти привычный маршрут от кухни до террасы. Иногда семье нужно меньше площади, чем казалось. Освободившиеся деньги можно оставить в резерве.</p>
+  <header class="chapterHead">
+   <img src="./dom/art/patio.webp" width="1672" height="941" alt="Мастер примеряет террасу к макету дома." loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава 04 / 05</span>
+    <h2>На чём можно сэкономить</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>Сначала я предлагаю расставить мебель на плане и пройти привычный маршрут от кухни до террасы. Иногда семье нужно меньше площади, чем казалось. Освободившиеся деньги можно оставить в резерве.</p>
     
    </div>
-   <img src="./dom/art/patio.webp" width="900" height="506" alt="Мастер примеряет террасу к макету дома." loading="lazy">
-  </div>
-  <article class="lesson" id="list-5" aria-labelledby="name-4">
+   <article class="lesson" id="list-5" aria-labelledby="name-4">
   <figure class="sheet">
    <figcaption><div><span class="tag">План 05</span><h4>Два размера террасы</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «Два размера террасы»"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></button>
@@ -389,15 +408,21 @@
  </details></div>
   </div>
  </article>
+  </div>
  </section><section class="chapter" id="master">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава 05 / 05</span>
-    <h2>С чего начнём разговор?</h2><p>Если вы только выбираете дом, расскажите, кто будет в нём жить и как выглядит ваш обычный день. Если дом уже есть, покажите место, которое хотите изменить.</p>
+  <header class="chapterHead">
+   <img src="./dom/art/family.webp" width="1672" height="941" alt="Девочка с игрушечным лисёнком у дверного косяка. На дереве отмечен её рост." loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава 05 / 05</span>
+    <h2>С чего начнём разговор?</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>Если вы только выбираете дом, расскажите, кто будет в нём жить и как выглядит ваш обычный день. Если дом уже есть, покажите место, которое хотите изменить.</p>
     <div class="actions"><button type="button" class="button ink" data-dialog="contact">Написать Александру<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><button type="button" class="link" data-dialog="questions">Список вопросов <svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button></div>
    </div>
-   <img src="./dom/art/family.webp" width="900" height="506" alt="Девочка с игрушечным лисёнком у дверного косяка. На дереве отмечен её рост." loading="lazy">
+   
   </div>
-  
  </section>
 </main>
 <footer><div class="wrap base">

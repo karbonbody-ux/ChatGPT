@@ -103,14 +103,19 @@ const calc=`<aside id="okna" class="calc">
 function chapter(c,i){
  const body=[sheet(0)+sheet(1),sheet(2),sheet(3)+calc,sheet(4),''][i]
  return `<section class="chapter" id="${c.slug}">
-  <div class="chapterHead">
-   <div class="chapterIntro"><span class="tag line">Глава ${two(i+1)} / 05</span>
-    <h2>${c.title}</h2><p>${c.lead}</p>
+  <header class="chapterHead">
+   <img src="./dom/art/${c.img}.webp" width="1672" height="941" alt="${c.alt}" loading="lazy">
+   <div class="wrap coverTitle">
+    <span class="tag line">Глава ${two(i+1)} / 05</span>
+    <h2>${c.title}</h2>
+   </div>
+  </header>
+  <div class="wrap">
+   <div class="chapterIntro"><p>${c.lead}</p>
     ${i===4?`<div class="actions">${call('Написать Александру')}<button type="button" class="link" data-dialog="questions">Список вопросов ${icon('save')}</button></div>`:''}
    </div>
-   <img src="./dom/art/${c.img}.webp" width="900" height="506" alt="${c.alt}" loading="lazy">
+   ${body}
   </div>
-  ${body}
  </section>`
 }
 const ids=sheets.flatMap(s=>s.ids)
@@ -125,8 +130,8 @@ const html=header+`
  ${call()}</nav>
  </div><div id="readbar"></div>
 </header>
-<main id="nachalo" class="wrap">
- <div class="opening" id="chertezh">
+<main id="nachalo">
+ <div class="wrap opening" id="chertezh">
   <div class="welcome"><p class="tag line">Каркасные дома</p>
    <h1>Дом для жизни.<br>С расчётом <br>на&nbsp;годы.</h1>
    <p id="alexander">Я Александр Новицкий. Вместе со своей бригадой строю индивидуальные каркасные дома. Покажу, во что стоит вложиться сразу и что можно оставить на потом.</p>
@@ -134,7 +139,7 @@ const html=header+`
   </div>
   <picture><img src="./dom/art/master.webp" alt="Деревянный персонаж Александра за верстаком с чертежом дома" width="1672" height="941" fetchpriority="high"></picture>
  </div>
- <nav id="content" class="chapterList" aria-label="Пять глав">${menus}</nav>
+ <nav id="content" class="wrap chapterList" aria-label="Пять глав">${menus}</nav>
  ${chapters.map(chapter).join('')}
 </main>
 <footer><div class="wrap base">
