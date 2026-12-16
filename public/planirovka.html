@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Какой дом вам нужен? · Планировка · Александр Новицкий</title>
+<meta name="description" content="Примерьте три планировки дома 12 × 9 м. Выберите пожелания, расставьте мебель и посмотрите, как меняются комнаты.">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://chat-gpt-bice-rho.vercel.app/planirovka.html">
+<meta property="og:title" content="Какой дом вам нужен? · Глава 2">
+<meta property="og:description" content="Один дом, три планировки. Что изменят ваши пожелания?">
+<meta property="og:image" content="https://chat-gpt-bice-rho.vercel.app/dom/art/purpose/planning.webp">
+<link rel="icon" href="/brand/logo.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" crossorigin href="/dom/art/Lora_400Regular.woff">
+<link rel="stylesheet" href="/dom/purpose/style.css?v=2">
+<link rel="stylesheet" href="/dom/plan/page.css">
+<link rel="stylesheet" href="/dom/plan/print.css">
+<script defer src="/dom/plan/answers.js"></script>
+<script defer src="/dom/plan/objects.js"></script>
+<script defer src="/dom/plan/layout.js"></script>
+<script defer src="/dom/plan/draw.js"></script>
+<script defer src="/dom/plan/export.js"></script>
+<script defer src="/dom/plan/page.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h13"/></symbol>
+</defs></svg>
+<a class="skip" href="#plan">К планировке</a>
+<header class="mast"><div class="wrap bar">
+<a href="/" class="brand" aria-label="Новицкий. На главную"><img src="/brand/novitskiy-logo-dark.svg" alt="Новицкий. Интеллектуальная ручная работа" width="412" height="104"></a>
+<nav aria-label="Вторая глава"><button class="plain" id="contentsButton" aria-label="В этой главе" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#menu"/></svg><span>В этой главе</span></button>
+<a href="#plan" class="btn ink"><svg class="ico" aria-hidden="true"><use href="#layers"/></svg>Мой план</a></nav></div><div id="progress"></div></header>
+<main id="start">
+<section class="hero"><img class="cover" src="/dom/art/purpose/planning.webp" width="1672" height="941" alt="Александр с девочкой расставляют крошечную мебель в деревянном макете дома. Рядом лисёнок." fetchpriority="high">
+<div class="wrap heading"><div class="label">Глава 02 / 05</div><h1>Какой дом<br>вам нужен?</h1>
+<a class="btn paper" href="#plan">Собрать планировку</a></div></section>
+<section class="wrap preface">
+<blockquote>«Пап, а если стол сюда, мы сможем ужинать все вместе?»</blockquote>
+<p>Я начинаю с того, что расставляю мебель. Ставлю стол, отодвигаю стулья и смотрю, можно ли пройти мимо с горячей тарелкой. Только потом провожу линию стены.</p>
+</section>
+<noscript>Включите JavaScript, чтобы собрать и сравнить планировки.</noscript>
+<section class="wrap plan-section" aria-labelledby="mainTitle">
+<div class="section-head"><div><div class="label">Дом 12 × 9 м</div><h2 id="mainTitle">Ваша планировка</h2></div>
+<a class="quiet" href="#compare">Сравнить три варианта</a></div>
+<p id="source"></p>
+<div class="studio" id="plan">
+<div class="drawing">
+<div class="tools">
+<div id="floors" aria-label="Этаж"></div>
+<div class="toolset"><button id="route" aria-pressed="false">Путь в сад</button><button id="mirror" aria-pressed="false">Отразить</button>
+<button id="zoom" class="expand" aria-label="Увеличить план" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button></div>
+</div>
+<div id="sketch"></div>
+<div class="caption"><label><input type="checkbox" id="furniture" checked>Мебель</label><label><input type="checkbox" id="labels" checked>Названия</label><b id="size"></b></div>
+<div id="roomNote" aria-live="polite"></div>
+</div>
+<div class="panel">
+<div class="varihead"><span class="label">Вариант</span><button id="automatic" class="quiet">По пожеланиям</button></div>
+<div id="variants" role="group" aria-label="Варианты планировки"></div>
+<p id="guide" aria-live="polite"></p>
+<label class="household">Вторая спальня<select id="beds"><option value="0">Гостевая</option><option value="1" selected>Для ребёнка</option><option value="2">Для двоих детей</option></select></label>
+<span class="hint" id="bedNote" hidden>Наверху выбрана детская. Для гостевой измените ответ в 22:00.</span>
+<label class="household arrangement">Расстановка<select id="arrangement"><option value="center">Диван в центре</option><option value="wall">Диван у стены</option></select></label>
+<div class="tabs" role="group" aria-label="Какие условия менять"><button data-panel="wishes" aria-pressed="true">Пожелания</button><button data-panel="routine" aria-pressed="false">Мой вторник</button></div>
+<div id="wishes"></div>
+<div id="routine" hidden></div>
+<div class="panelBtns"><button id="savePlan" class="btn ink"><svg class="ico" aria-hidden="true"><use href="#save"/></svg>Сохранить</button><button class="quiet" id="restore">Вернуть как было</button></div>
+<p class="hint" id="stored" role="status">Сохранение обновит ваши ответы в первой главе на этом устройстве.</p>
+</div>
+</div>
+<p class="disclaimer">Это эскиз для обсуждения. Площади зон рассчитаны по осям перегородок. Терраса вынесена за контур дома. Толщину стен, лестницу, коммуникации и привязку к участку нужно уточнить с проектировщиком.</p>
+</section>
+<section class="explainer" id="why"><div class="wrap logic">
+<div><div class="label">От привычки к решению</div><h2>Почему именно так?</h2><p id="whyIntro"></p><div id="reasons"></div></div>
+<div><div class="label">Состав дома</div><h3 id="areaHeadline"></h3><div id="areas"></div>
+<p class="hint">Нажмите на название, чтобы найти помещение на плане.</p></div>
+</div></section>
+<section id="compare" class="wrap section">
+<div class="label">Те же пожелания</div><h2>Три варианта дома</h2>
+<p>Сравните, сколько места остаётся для общего стола, сна и любимого дела. Переключите вариант, чтобы рассмотреть его в деталях.</p>
+<div id="choices"></div>
+</section>
+<section class="wrap brief" id="brief"><div><div class="label">Вместе с архитектором</div><h2>Ваш эскиз дома</h2><p id="briefText"></p><div id="familyNotes"></div></div>
+<div><p>Можно скачать чертёж с мебелью или распечатать план вместе с пожеланиями и вопросами для встречи.</p>
+<div class="exports"><button id="print" class="btn ink">Печать или PDF</button><button id="download" class="quiet">Скачать эскиз</button></div>
+<p id="exportState" role="status" class="hint"></p>
+<a class="quiet" href="/zachem-vam-dom.html#myhome">К записям первой главы</a></div></section>
+<section class="end"><img class="cover" loading="lazy" src="/dom/art/model.webp" alt="Александр показывает каркас дома в разрезе."><div class="wrap heading">
+<div class="label">Глава 03 / 05</div><h2>Как устроен<br>каркасный дом</h2><p>Посмотрим, что скрыто за отделкой.</p>
+<a class="btn paper" href="/#ustroystvo">Перейти к третьей главе</a></div></section>
+</main>
+<footer class="wrap"><a href="/" class="brand"><img src="/brand/novitskiy-logo-dark.svg" width="412" height="104" alt="Новицкий"></a><a class="quiet" href="#start">К началу главы</a></footer>
+<dialog id="contents" aria-labelledby="contentsTitle"><div class="top"><h3 id="contentsTitle">В этой главе</h3><button aria-label="Закрыть" data-close><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div>
+<nav aria-label="Содержание"><a href="#plan">Ваша планировка</a><a href="#why">Почему именно так?</a><a href="#compare">Сравнить три варианта</a><a href="#brief">Скачать эскиз</a><a href="/zachem-vam-dom.html#myhome">Мой будущий дом</a><a href="/#content">Все главы</a></nav></dialog>
+<dialog id="gallery" aria-labelledby="zoomTitle"><div class="top"><h3 id="zoomTitle">Ваш план</h3><div class="sizes"><button id="smaller" aria-label="Уменьшить">−</button><button id="bigger" aria-label="Увеличить">+</button><button aria-label="Закрыть" data-close><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div></div>
+<div id="zoomScroll"><div id="large"></div></div><p id="zoomNote" role="status">Выберите комнату на плане.</p></dialog>
+<section id="prints" aria-label="Версия для печати"></section>
+</body></html>

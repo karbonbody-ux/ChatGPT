@@ -179,3 +179,17 @@ addEventListener('scroll',progress,{passive:true})
 addEventListener('resize',progress)
 update(false)
 progress()
+
+// The planner can update these preferences while this page is in browser history.
+function syncPlanAnswers(){
+ let fresh
+ try{fresh=JSON.parse(localStorage.getItem(key)||'{}')}catch{return}
+ if(!fresh||typeof fresh!=='object'||Array.isArray(fresh))return
+ for(let i=0;i<6;i++)if(!time.answers[i].includes(fresh['t'+i]))delete fresh['t'+i]
+ if(typeof fresh.note!=='string')delete fresh.note
+ state=fresh
+ $('extra').value=state.note||''
+ update(false)
+}
+addEventListener('pageshow',e=>{if(e.persisted)syncPlanAnswers()})
+addEventListener('storage',e=>{if(e.key===key)syncPlanAnswers()})

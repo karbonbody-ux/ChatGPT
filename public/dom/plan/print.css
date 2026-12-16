@@ -1,0 +1,29 @@
+#prints{display:none}
+@media print{
+  @page{size:A4 portrait;margin:13mm}
+  html,body{background:white;overflow:visible}
+  body>:not(#prints){display:none!important}
+  #prints{display:block!important;font:10pt/1.35 Manrope,Arial,sans-serif;color:#282421;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #prints article+article{break-before:page}
+  #prints .printLine{display:flex;justify-content:space-between;padding-bottom:2.5mm;border-bottom:1pt solid #a43b22;font-size:9pt;color:#a43b22;font-weight:700}
+  #prints h2{font:400 23pt/1.15 Lora,Georgia,serif;letter-spacing:-.025em;margin:3mm 0}
+  #prints h3,#prints figcaption{font:700 11pt/1.25 Manrope,Arial,sans-serif;letter-spacing:0;margin:4mm 0 1mm;break-after:avoid}
+  #prints figure,#prints dl,#prints dd,#prints p{margin:0;font:inherit}
+  #prints .planSvg{display:block;width:174mm;height:auto;margin:auto;max-width:100%}
+  #prints .withLoft>figure svg{width:152mm}
+  #prints .printRooms{font-size:9pt}
+  #prints .withLoft .printRooms{display:grid;grid-template-columns:85mm 1fr;gap:8mm}
+  #prints .printRooms svg{width:85mm;margin-top:-3mm}
+  #prints dl{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}
+  #prints .withLoft dl{display:block}
+  #prints dl>div,#prints .printChoices>div{display:flex;justify-content:space-between;border-bottom:.5pt solid #dcd7ce;padding:1mm 0;break-inside:avoid}
+  #prints dd{font-variant-numeric:tabular-nums}
+  #prints .printFine{font-size:8.5pt;margin-top:4mm;color:#645c56}
+  #prints .printChoices{margin-top:3mm;font-size:9pt}
+  #prints .printChoices>div{display:grid;grid-template-columns:35% 1fr;gap:5mm;padding:1.5mm 0}
+  #prints .printChoices b,#prints li::marker{color:#94381f}
+  #prints ul{padding-left:5mm;margin:0}
+  #prints li{margin:1mm 0;break-inside:avoid}
+  #prints .printNote{white-space:pre-wrap;overflow-wrap:anywhere}
+  #prints .printNote:empty{height:16mm;border-bottom:.5pt solid #dcd7ce}
+}

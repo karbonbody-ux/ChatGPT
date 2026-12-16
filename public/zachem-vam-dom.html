@@ -96,7 +96,7 @@
 <section class="wrap section personal" id="myhome" aria-labelledby="personalTitle">
 <div><div class="label">Ваши заметки</div><h2 id="personalTitle">Мой будущий дом</h2>
 <p id="storage">Ваши ответы сохраняются в этом браузере. Их видите только вы.</p>
-<div class="toolbar"><button class="btn ink" id="copylist"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg>Скопировать</button><button class="quiet" id="download">Скачать список</button></div>
+<a href="/planirovka.html#plan" class="quiet" style="margin-top:1em">Посмотреть на плане</a><div class="toolbar"><button class="btn ink" id="copylist"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg>Скопировать</button><button class="quiet" id="download">Скачать список</button></div>
 <div role="status" id="feedback"></div><textarea id="manual" aria-label="Текст для копирования" readonly hidden></textarea></div>
 <div class="notes"><div id="summary"></div>
 <label class="note" for="extra">Хочу добавить от себя</label>
@@ -106,18 +106,18 @@
 <section class="end" id="finish"><img class="cover" src="/dom/art/purpose/paper.webp" alt="На верстаке лисёнок и макет дома. Александр подносит красный карандаш к чистому листу." loading="lazy">
 <div class="wrap heading"><div class="label">Глава 02 / 05</div>
 <h2>Какой дом вам нужен?</h2>
-<p>Давайте перенесём ваши пожелания на чистый лист.</p>
-<button type="button" class="btn paper" id="next" aria-haspopup="dialog">Начать с планировки</button></div>
+<p>Перенесём ваши пожелания на план дома и расставим мебель.</p>
+<div class="toolbar"><a class="btn paper" href="/planirovka.html#plan">Собрать планировку</a><button type="button" class="plain" id="next" aria-haspopup="dialog" style="color:inherit;text-decoration:underline;text-underline-offset:.3em">Что отметить на плане?</button></div></div>
 </section>
 </main>
 <footer class="wrap"><a href="/" class="brand"><img src="/brand/novitskiy-logo-dark.svg" width="412" height="104" alt="Новицкий"></a><a class="quiet" href="#start">К началу главы</a></footer>
 <dialog id="contents" aria-labelledby="contentsTitle"><div class="top"><h3 id="contentsTitle">В этой главе</h3><button aria-label="Закрыть" data-close><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div>
 <nav aria-label="Содержание">
-<a href="#start">Зачем вам дом?</a><a href="#story">Разговор с Новицким</a><a href="#reasons">Что вам близко</a><a href="#honest">Разговор начистоту</a><a href="#tuesday">Обычный вторник</a><a href="#years">Дом растёт вместе с вами</a><a href="#myhome">Мой будущий дом</a><a href="#finish">К следующей главе</a><a href="/#content">Все главы</a>
+<a href="#start">Зачем вам дом?</a><a href="#story">Разговор с Новицким</a><a href="#reasons">Что вам близко</a><a href="#honest">Разговор начистоту</a><a href="#tuesday">Обычный вторник</a><a href="#years">Дом растёт вместе с вами</a><a href="#myhome">Мой будущий дом</a><a href="/planirovka.html">Глава 02. Какой дом вам нужен?</a><a href="/#content">Все главы</a>
 </nav></dialog>
 <dialog id="clear" aria-labelledby="clearTitle"><div class="top"><h3 id="clearTitle">Очистить список?</h3><button aria-label="Закрыть" data-close><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div><p>Из этого браузера исчезнут все выбранные сцены, вопросы и ваши заметки.</p><div class="toolbar"><button class="btn ink" data-close>Оставить</button><button class="quiet" id="confirm">Очистить</button></div></dialog>
 <dialog id="plan" aria-labelledby="planTitle"><div class="top"><div class="label">Начало второй главы</div><button aria-label="Закрыть" data-close><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div><h3 id="planTitle">Что отметить на плане?</h3>
-<p id="planLead"></p><ul id="planList"></ul><p>Нарисуйте от руки, как вы пройдёте от входа до кухни с пакетами. Где поставите сумки, снимете обувь, оставите ключи?</p><div class="toolbar"><a class="btn ink" href="/#economy">К примеру планировки</a><a class="quiet" href="#myhome">К моим заметкам</a></div>
+<p id="planLead"></p><ul id="planList"></ul><p>Нарисуйте от руки, как вы пройдёте от входа до кухни с пакетами. Где поставите сумки, снимете обувь, оставите ключи?</p><div class="toolbar"><a class="btn ink" href="/planirovka.html#plan">К моей планировке</a><a class="quiet" href="#myhome">К моим заметкам</a></div>
 </dialog>
 <noscript>Для выбора сцен и сохранения пожеланий включите JavaScript.</noscript>
 </body></html>

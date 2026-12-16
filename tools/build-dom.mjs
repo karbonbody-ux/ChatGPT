@@ -108,6 +108,11 @@ const calc=`<aside id="smeta" class="calc">
  </div>
 </aside>`
 const bodies={zachem:'',economy:sheet('plan'),ustroystvo:sheet('wall'),raznica:sheet('hanger')+calc,master:''}
+function chapterLinks(c){
+ if(c.slug==='zachem')return `<div class="actions"><a class="button rust" href="${c.href}">Читать главу ${icon('open')}</a><a class="link" href="${c.href}#myhome">Мой будущий дом ${icon('save')}</a></div>`
+ if(c.slug==='economy')return `<div class="actions" style="margin-top:20px"><a class="button rust" href="${c.href}#plan">Собрать планировку ${icon('open')}</a><a class="link" href="${c.href}#compare">Сравнить варианты ${icon('link')}</a></div>`
+ return ''
+}
 function chapter(c,i){
  const body=bodies[c.slug]
  if(body===undefined)throw Error('Missing chapter '+c.slug)
@@ -122,7 +127,7 @@ function chapter(c,i){
   </header>
   <div class="wrap">
    <div class="chapterIntro"><p>${c.lead}</p>
-    ${c.href?`<div class="actions"><a class="button rust" href="${c.href}">Читать главу ${icon('open')}</a><a class="link" href="${c.href}#myhome">Мой будущий дом ${icon('save')}</a></div>`:''}
+    ${chapterLinks(c)}
     ${c.slug==='master'?`<div class="actions">${call('Написать Александру')}<button type="button" class="link" data-dialog="questions">Список вопросов ${icon('save')}</button></div>`:''}
    </div>
    ${body}
