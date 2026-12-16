@@ -19,7 +19,6 @@ img{display:block;max-width:100%}
 .icon{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 .wrap{width:min(1472px,100% - var(--side) * 2);margin:auto}
 h1,h2,h3{font:400 1em/1.09 var(--serif);letter-spacing:-.052em;text-wrap:balance}
-h1{font-size:clamp(52px,5.38vw,89px);line-height:1.025}
 h2{font-size:clamp(42px,4.4vw,73px)}
 h3{font-size:clamp(32px,2.85vw,48px);letter-spacing:-.042em;line-height:1.14}
 h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
@@ -45,13 +44,7 @@ h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
 .tag,.num,.row>span,.entry small{font:700 .735rem/1.4 Manrope,sans-serif;letter-spacing:.135em;text-transform:uppercase;color:var(--copper)}
 .line{display:flex;gap:12px;align-items:center}
 .line:before{content:'';width:34px;height:1px;background:currentColor}
-.opening{display:grid;grid-template-columns:46% 54%;padding-block:clamp(32px,3.4vw,60px);align-items:stretch}
-.welcome{padding:clamp(16px,2.4vw,41px) 28px clamp(16px,2.4vw,41px) 0;align-self:center}
-.welcome .tag{margin-bottom:clamp(19px,1.85vw,30px)}
-.welcome p:not(.tag),.chapterIntro p,.summary,.calc p{font-size:clamp(1.03rem,1.255vw,1.25rem);line-height:1.65;letter-spacing:-.013em;color:#4b4540;text-wrap:pretty}
-.welcome #alexander{max-width:min(92%,26em);margin-block:clamp(20px,1.85vw,34px) clamp(27px,2.4vw,44px)}
-.opening picture{position:relative;min-height:min(38vw,610px);border-radius:5px;overflow:hidden}
-.opening img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 42%}
+.chapterIntro p,.summary,.calc p{font-size:clamp(1.03rem,1.255vw,1.25rem);line-height:1.65;letter-spacing:-.013em;color:#4b4540;text-wrap:pretty}
 .chapterList{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2vw,32px) 0}
 .chapterList a{display:flex;align-items:baseline;gap:clamp(9px,1vw,20px);padding:9px 0;font-weight:700;letter-spacing:-.025em;font-size:clamp(.9rem,1.19vw,1.18rem);white-space:nowrap}
 .chapterList a+a:before{content:'';width:1px;align-self:center;height:24px;background:var(--line);margin-right:clamp(8px,2.2vw,40px)}
@@ -61,6 +54,9 @@ h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
 .chapterHead{position:relative;isolation:isolate;background:#1d140e;color:#fffbf4;display:grid;align-items:end;min-height:52vw;min-height:clamp(40vw,min(85svh,100svh - var(--mast) - 1px),54vw)}
 .chapterHead img,.chapterHead:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--subject,50% 50%);z-index:-2}
 .chapterHead:after{content:"";z-index:-1;background:linear-gradient(to top,rgba(17,10,5,.88),rgba(20,12,7,.48) 21%,transparent 47%),radial-gradient(ellipse 78% 49% at 0% 100%,rgba(16,9,5,.69),transparent)}
+#chertezh{--subject:69% 3%;scroll-margin-top:-23px}
+/* Keep the lettering legible over the sunlit model on the workbench. */
+#chertezh .chapterHead:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 57% 38% at 14% 74%,rgba(22,12,6,.53),transparent)}
 #ustroystvo{--subject:58% 0%}
 #raznica{--subject:58% 46%}
 #smeta{--subject:61% 14%}
@@ -68,7 +64,7 @@ h4{font-size:clamp(18px,1.36vw,22px);letter-spacing:-.03em}
 #master{--subject:81% 0%}
 .coverTitle{margin-block:auto 0;padding-block:2.6vw clamp(33px,3.8vw,70px)}
 .coverTitle .tag{color:#fff4df;margin-bottom:clamp(12px,1.2vw,22px)}
-.coverTitle h2{font-size:clamp(42px,5vw,82px);max-width:18em;letter-spacing:-.046em;line-height:1.07}
+.coverTitle :is(h1,h2){font-size:clamp(42px,5vw,82px);max-width:18em;letter-spacing:-.046em;line-height:1.07}
 #raznica .coverTitle h2{max-width:13em}
 .chapterIntro{padding-block:clamp(30px,3.4vw,62px);border-bottom:1px solid var(--line)}
 .chapterIntro p{font-size:clamp(1.15rem,1.6vw,1.56rem);max-width:42em;line-height:1.52;letter-spacing:-.025em;color:var(--ink)}
@@ -115,9 +111,9 @@ label.pair{cursor:pointer}
 .total{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;font-weight:700}
 .calc #result{margin-top:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:700;color:var(--copper);font-size:.95rem}
 #master{padding-bottom:0}
-#master .chapterIntro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);border:none}
+:is(#chertezh,#master) .chapterIntro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);border:none}
 #master .chapterIntro p{max-width:34em}
-#master .actions{flex:none}
+:is(#chertezh,#master) .actions{flex:none}
 .base{gap:22px;padding-block:42px}
 footer{background:#262320;color:#fffaf2;font-size:.955rem}
 .hotline{display:grid;gap:6px}
@@ -165,25 +161,17 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
 @media(max-height:790px),(max-width:1100px){.sheet{position:static}}
 @media(max-width:1160px){
  :root{--side:4vw;--gap:4.4vw;--mast:78px}
- .welcome{padding-right:18px}
  .actions{gap:20px}
  .chapterList a+a:before{margin-right:1vw}
  .chapterList a{font-size:.94rem}
- .welcome #alexander{max-width:96%}
- .opening{grid-template-columns:48% 52%}
- #master .chapterIntro{display:block}
- #master .actions{margin-top:25px}
+ :is(#chertezh,#master) .chapterIntro{display:block}
+ :is(#chertezh,#master) .actions{margin-top:25px}
  .legend{gap:9px}
  .calc{grid-template-columns:1fr 1.25fr}
 }
 @media(max-width:940px){
  .top nav{gap:20px}
  .top nav button span{display:none}
- .opening{grid-template-columns:50% 50%}
- .welcome{padding:0 16px 0 0}
- .welcome h1{font-size:5.6vw}
- .welcome #alexander{font-size:1rem;line-height:1.55;margin-block:16px 23px}
- .welcome .tag{margin-bottom:17px}
  .button,.top nav .button{min-height:45px;gap:10px;padding:0 18px;font-size:.865rem}
  .actions{gap:16px}
  .actions .link{font-size:.85rem}
@@ -213,11 +201,6 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .top nav button:not(.button){position:relative;width:38px;justify-content:center}
  #count{position:absolute;top:0;right:-1px;min-width:16px;height:16px;font-size:.65rem;line-height:16px;padding:0 3px}
  .top nav .button{margin-left:6px;min-height:38px;padding:0 13px;font-size:.785rem}
- .opening{display:flex;flex-direction:column;padding-block:30px;gap:28px}
- .welcome{padding:0;width:100%}
- .welcome h1{font-size:clamp(40px,10.8vw,69px)}
- .welcome #alexander{font-size:1.01rem;max-width:34rem}
- .opening picture{width:100%;aspect-ratio:1.54}
  .tag{font-size:.68rem}
  .chapterList{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:7px;padding-block:18px}
  .chapterList a{gap:10px;min-height:40px;white-space:normal;padding:0}
@@ -227,7 +210,7 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .chapterHead img{height:100%;max-height:78vw;object-position:var(--subject)}
  .chapterHead:after{background:linear-gradient(to top,#1d140e 0 max(0%,100% - 78vw),rgba(26,15,8,.83) 28%,transparent 59%)}
  .coverTitle{padding:32px 0 28px}
- .coverTitle h2{font-size:clamp(2rem,8.75vw,3.4rem);max-width:13em}
+ .coverTitle :is(h1,h2){font-size:clamp(2rem,8.75vw,3.4rem);max-width:13em}
  .coverTitle .tag{margin-bottom:10px}
  .chapterIntro{padding-block:26px}
  .chapterIntro p{font-size:1.055rem;line-height:1.61}
@@ -255,7 +238,7 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .calc p{font-size:1rem}
  .offers{padding:15px}
  .pair{font-size:.88rem;gap:8px}
- #master .actions{margin-top:20px}
+ :is(#chertezh,#master) .actions{margin-top:20px}
  .base{display:grid;grid-template-columns:1fr auto;gap:24px 10px;padding-block:30px}
  .base .round{grid-area:1/2;justify-self:end}
  .base .brand{width:172px}
@@ -278,34 +261,41 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .top nav button:not(.button){width:34px}
  .actions{gap:14px}
  .actions .button{padding:0 15px;gap:8px}
- .welcome h1{font-size:10.95vw}
  .chapterList a{font-size:.81rem;gap:7px}
 }
 @media(max-width:355px){
  .top .brand{width:120px}
  .top nav .button{font-size:.7rem;padding:0 8px}
+ #chertezh h1{font-size:clamp(1.75rem,9vw,2rem)}
+ #chertezh .button{padding-inline:12px;font-size:.81rem}
  .actions .link{font-size:.78rem}
  .actions{gap:8px}
  .legend,.info .legend{grid-template-columns:1fr}
  .places,.hotline{font-size:.72rem}
  .base .brand{width:146px}
 }
+@media(max-width:760px) and (orientation:landscape){
+ #chertezh .chapterHead{min-height:clamp(240px,100svh - var(--mast) - 1px,54vw)}
+ #chertezh .coverTitle{padding-bottom:20px}
+ #chertezh h1{font-size:clamp(1.75rem,4.6vw,2.125rem)}
+}
 @media(min-aspect-ratio:19/10) and (min-width:761px){
+ #chertezh .chapterHead{min-height:clamp(36vw,100svh - var(--mast) - 1px,40vw)}
  .coverTitle{padding-bottom:clamp(22px,2.4vw,56px)}
- .coverTitle h2{font-size:clamp(34px,4.6vw,78px)}
+ .coverTitle :is(h1,h2){font-size:clamp(34px,4.6vw,78px)}
  #smeta{--subject:61% 37%}
  #economy{--subject:72% 21%}
 }
 @media print{
- .mast,.opening picture,.chapterList,.actions,.round,.ask button,.row,footer,dialog{display:none!important}
+ .mast,.chapterList,.actions,.round,.ask button,.row,footer,dialog{display:none!important}
  .wrap{width:100%}
- .chapter,.lesson,.chapterHead,.opening{display:block;padding:15px 0;margin:0}
- .chapter .chapterHead{background:white;color:black;min-height:auto}
- .chapterHead:after{display:none}
+ .chapter,.lesson,.chapterHead{display:block;padding:15px 0;margin:0}
+ .chapterHead{background:white;color:black;min-height:auto}
+ .chapterHead:after,#chertezh .chapterHead:before{display:none}
  .chapterHead img{position:static;max-width:50%;height:auto;margin:15px auto}
  .coverTitle{padding:0}
  .coverTitle .tag{color:black}
- .coverTitle h2{font-size:30pt}
+ .coverTitle :is(h1,h2){font-size:30pt}
  .sheet{position:static;break-inside:avoid;max-width:70%;margin:15px auto}
  .item{break-inside:avoid}
  .item:not([open]) .answer{display:block}

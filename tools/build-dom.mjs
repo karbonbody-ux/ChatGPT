@@ -23,9 +23,9 @@ const header=`<!doctype html>
 <meta property="og:url" content="${siteOrigin}/">
 <meta property="og:title" content="Новицкий. Интеллектуальная ручная работа.">
 <meta property="og:description" content="Как устроен каркасный дом, как сверить смету и на чём можно сэкономить. Разбираем узлы вместе с Александром Новицким.">
-<meta property="og:image" content="${siteOrigin}/dom/art/master.webp">
+<meta property="og:image" content="${siteOrigin}/dom/art/master-workshop.webp">
 <link rel="icon" href="./brand/logo.svg" type="image/svg+xml">
-<link rel="preload" href="./dom/art/master.webp" as="image" fetchpriority="high">
+<link rel="preload" href="./dom/art/master-workshop.webp" as="image" fetchpriority="high">
 <link rel="preload" href="./dom/art/Lora_400Regular.woff" type="font/woff" crossorigin as="font">
 <link rel="stylesheet" href="./dom/style.css">
 <link rel="stylesheet" href="./dom/contact.css">
@@ -140,13 +140,18 @@ const html=header+`
  </div><div id="readbar"></div>
 </header>
 <main id="nachalo">
- <div class="wrap opening" id="chertezh">
-  <div class="welcome"><p class="tag line">Каркасные дома</p>
-   <h1>Дом для жизни.<br>С расчётом <br>на&nbsp;годы.</h1>
+ <div id="chertezh">
+  <header class="chapterHead">
+   <img src="./dom/art/master-workshop.webp" alt="Деревянная фигурка Александра за чертежом дома в мастерской" width="1672" height="941" fetchpriority="high">
+   <div class="wrap coverTitle">
+    <span class="tag line">Каркасные дома</span>
+    <h1>Дом для жизни.<br>С расчётом на&nbsp;годы.</h1>
+   </div>
+  </header>
+  <div class="wrap chapterIntro">
    <p id="alexander">Я Александр Новицкий. Вместе со своей бригадой строю индивидуальные каркасные дома. Покажу, во что стоит вложиться сразу и что можно оставить на потом.</p>
    <div class="actions"><a class="button rust" href="#ustroystvo">Как устроен дом ${icon('down')}</a><a class="link" href="#smeta">Разобрать смету ${icon('link')}</a></div>
   </div>
-  <picture><img src="./dom/art/master.webp" alt="Деревянный персонаж Александра за верстаком с чертежом дома" width="1672" height="941" fetchpriority="high"></picture>
  </div>
  <nav id="content" class="wrap chapterList" aria-label="Пять глав">${menus}</nav>
  ${chapters.map(chapter).join('')}
