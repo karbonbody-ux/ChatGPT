@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новицкий — каркасные дома в Ульяновске и Подмосковье</title>
+<meta name="description" content="Александр Новицкий и его бригада строят индивидуальные каркасные дома. Посмотрите, что скрыто за отделкой, сравните две сметы и подготовьте вопросы к встрече.">
+<meta name="theme-color" content="#231b16">
+<meta property="og:title" content="Новицкий. Дом для жизни. С расчётом на годы.">
+<meta property="og:description" content="Александр Новицкий показывает на макете, из чего складывается стоимость каркасного дома.">
+<meta property="og:image" content="./dom/art/home.webp">
+<link rel="icon" href="./dom/logo.svg" type="image/svg+xml">
+<link rel="preload" href="./dom/art/home.webp" media="(min-aspect-ratio:1/1)" as="image" fetchpriority="high">
+<link rel="preload" href="./dom/art/Lora_400Regular.woff" type="font/woff" crossorigin as="font">
+<link rel="stylesheet" href="./dom/style.css">
+<link rel="stylesheet" href="./dom/contact.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Новицкий","slogan":"Интеллектуальная ручная работа","founder":{"@type":"Person","name":"Александр Новицкий"},"telephone":"+78422424537","email":"i@nowitsky.ru","areaServed":["Ульяновск","Ульяновская область","Москва","Московская область"],"description":"Строительство индивидуальных каркасных домов, террас и пристроек."}
+</script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-house" viewBox="0 0 48 48"><path d="M3 44V17L24 2l21 15v27M14 44V18m20 26V18M14 30h20" stroke-width="3.8" stroke-linecap="butt"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h17"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+</defs></svg>
+<div class="stage" id="stage" data-kind="start">
+<div class="cinema" id="cinema"><picture><source media="(max-aspect-ratio: 1/1)" srcset="./dom/art/mobile.webp"><img src="./dom/art/home.webp" alt="Лисёнок на диване и карандашные отметки роста ребёнка на деревянном косяке" id="pic-home" class="visible mobile" fetchpriority="high"></picture></div>
+<div class="shade"></div><div id="atmos" aria-hidden="true"></div>
+<header id="head">
+<a class="logo" href="#nachalo" aria-label="Новицкий. К началу"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span>Новицкий<small>Интеллектуальная ручная работа</small></span></a>
+<nav class="topnav" aria-label="Меню">
+<button data-dialog="contents" class="quiet" aria-label="Оглавление"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Главы</span></button>
+<button data-dialog="questions" class="quiet" aria-label="Мои вопросы"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Мои вопросы</span><strong class="amount" hidden>0</strong></button>
+<button class="pill cream consult" data-dialog="contact">Обсудить дом</button>
+</nav></header>
+<main id="scene">
+<div class="caption opening"><h1>Дом для жизни.<br>С расчётом на годы.</h1><p>Как устроен каркасный дом и&nbsp;за&nbsp;что вы&nbsp;платите</p></div>
+</main>
+<footer id="bar"><button class="pill cream start" data-go="next"><svg class="icon"><use href="#i-open"/></svg>Начать историю</button><span class="scrolltip"><i></i>Листайте вниз</span></footer>
+<div class="progress" aria-hidden="true"><div></div></div>
+</div>
+<div id="track" aria-hidden="true"></div><div class="sr" id="read" role="status" aria-atomic="true"></div>
+<dialog id="contents" class="drawer" aria-labelledby="contentsTitle"></dialog>
+<dialog id="questions" class="drawer" aria-labelledby="qTitle"></dialog>
+<dialog id="contact" class="drawer" aria-label="Обсудить дом с Александром"></dialog>
+<noscript><section style="position:fixed;inset:0;overflow:auto;background:#fff7e6;color:#28221b;z-index:100;padding:8vw"><h1>Александр Новицкий</h1><p>Вместе с небольшой бригадой строю индивидуальные каркасные дома в Ульяновске, Москве и областях. Обсудим, что сделать сразу и какие работы можно перенести.</p><p>Без JavaScript доступна связь с мастером.</p><a href="tel:+78422424537">+7 (8422) 424-537</a> · <a href="mailto:i@nowitsky.ru">i@nowitsky.ru</a></section></noscript>
+<script type="module" src="./dom/main.js"></script>
+</body></html>

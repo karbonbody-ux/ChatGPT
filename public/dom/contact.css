@@ -1,0 +1,71 @@
+#contact {
+  --ct-ink:#2d271f;
+  --ct-red:#a13b26;
+  --ct-trim:#d6cbb9;
+  --ct-bg:#faf4e7;
+  padding:0;
+  background:var(--ct-bg);
+  color:var(--ct-ink);
+  text-align:left;
+  font:400 1rem/1.45 Manrope,system-ui,sans-serif;
+  overscroll-behavior:contain;
+  color-scheme:light;
+}
+#contact [hidden]{display:none!important}
+#contact .ct-inner{
+  box-sizing:border-box;
+  min-height:100%;
+  padding:calc(20px + env(safe-area-inset-top)) clamp(20px,6vw,42px) calc(22px + env(safe-area-inset-bottom));
+}
+#contact :is(a,button,select,textarea,input) {
+  box-sizing:border-box;
+  margin:0;
+  color:inherit;
+  font:inherit;
+  text-decoration:none;
+  letter-spacing:normal;
+}
+#contact :is(button,a,select,input){cursor:pointer;touch-action:manipulation}
+#contact :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:700}
+#contact :is(button,a,select,textarea,input):focus-visible{outline:3px solid #a34a31;outline-offset:3px}
+#contact button{background:none;border:0;padding:0}
+#contact svg{width:19px;height:19px;flex:none}
+#contact .ct-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--ct-red)}
+#contact .ct-close{width:44px;border:1px solid var(--ct-trim);border-radius:50%;color:var(--ct-ink)}
+#contact #contact-title{font:400 clamp(2.1rem,7.2vw,3rem)/1.12 Lora,Georgia,serif;letter-spacing:-.045em;margin:18px 0 10px;color:inherit}
+#contact .ct-region,#contact #ct-notice,#contact .ct-feedback{margin:0;color:#63594b;letter-spacing:normal}
+#contact .ct-region{font-size:1rem}
+#contact .ct-direct{display:flex;flex-wrap:wrap;gap:0 20px;margin:12px 0 22px;padding-bottom:13px;border-bottom:1px solid var(--ct-trim)}
+#contact .ct-direct a{font-size:.9375rem;gap:7px}
+#contact .ct-direct svg{color:var(--ct-red);width:17px;height:17px}
+#contact .ct-label{display:block;font-weight:700;margin:18px 0 8px}
+#contact :is(select,textarea){display:block;width:100%;background:#fffcf5;border:1px solid #cabcaa;border-radius:12px;padding:13px 14px;line-height:1.48}
+#contact select{appearance:none;background: #fffcf5 url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 7l6 6 6-6' stroke='%232d271f' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:44px;text-overflow:ellipsis}
+#contact textarea{resize:vertical;min-height:105px}
+#contact .ct-saved label{min-height:44px;margin-top:6px;font-size:.9375rem;display:flex;align-items:center;gap:10px;cursor:pointer}
+#contact .ct-saved input{width:20px;height:20px;accent-color:var(--ct-red);flex:none}
+#contact .ct-saved ol{font-size:.9375rem;padding-left:25px;max-height:180px;overflow-y:auto;margin:4px 0 12px}
+#contact .ct-saved li{margin:.3em 0;overflow-wrap:anywhere}
+#contact #ct-notice{font-size:.895rem;margin:14px 0 18px}
+#contact .ct-actions{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+#contact .ct-actions a{min-height:52px;border-radius:32px;border:1px solid var(--ct-ink);text-align:center;padding:7px}
+#contact .ct-actions .ct-chat{background:var(--ct-ink);color:var(--ct-bg)}
+#contact .ct-copy{display:flex;margin:8px auto 0;font-size:.9375rem}
+#contact .ct-copy:disabled{opacity:.5;cursor:default}
+#contact .ct-feedback{text-align:center;font-size:.9rem;color:var(--ct-red)}
+#contact #ct-manual{margin-top:10px}
+@media(hover:hover){
+  #contact .ct-direct a:hover,#contact .ct-copy:enabled:hover{color:var(--ct-red);text-decoration:underline;text-underline-offset:4px}
+  #contact .ct-close:hover,#contact .ct-actions .ct-mail:hover{background:#efe6d5}
+  #contact .ct-actions .ct-chat:hover{background:#4a3f32}
+}
+@media(max-width:420px){
+  #contact .ct-inner{padding-top:calc(12px + env(safe-area-inset-top))}
+  #contact .ct-direct{gap:0 13px;margin:9px 0 15px;padding-bottom:8px}
+  #contact .ct-direct a{font-size:.89rem}
+  #contact .ct-actions{gap:8px;font-size:.925rem}
+  #contact #contact-title{margin-top:12px}
+}
+@media(max-width:350px){
+  #contact .ct-actions svg{display:none}
+}
