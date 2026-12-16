@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none" stroke="#232d32" stroke-linecap="round" stroke-linejoin="round">
+<title>Нижнее примыкание окна в стене с деревянным каркасом</title>
+<desc>Вертикальный разрез. Слева улица, справа помещение. Отлив отводит воду от фасада. Между окном и деревянным основанием выделен монтажный шов. Пояснительная схема по узлу 6 раздела 6 альбома ТИЗОЛ и рисунку В.9 ГОСТ 30971-2012.</desc>
+<defs>
+  <pattern id="sw-wood" patternUnits="userSpaceOnUse" width="55" height="66">
+    <g stroke="#9e8d79" stroke-width=".66">
+      <path d="M-2 -3Q1 16 1 31T-2 68M53 -3Q56 16 56 31T53 68M2 -2Q8 24 6 40T2 68M10 -2Q15 15 13 38T10 68M19 -2Q16 19 14 59M22 -2Q22 19 17 38T19 68M29 -2C32 12 19 33 22 49T29 68M34 -2C37 17 26 41 34 68M41 -2C38 15 39 31 43 44L41 68M49 -2Q45 20 46 46Q47 60 49 68"/>
+      <path d="M2 25q3 8 1 14M12 13l-2 22M23 28q-7 16-5 23M28 28l-1 19M35 42l1 16M42 10l-1 11M50 35l1 23" stroke-width=".57"/>
+    </g>
+  </pattern>
+  <pattern id="sw-fine" width="9" height="9" patternUnits="userSpaceOnUse">
+    <path stroke="#8b8176" stroke-width=".92" d="M-1 1L1 -1M-1 10L10 -1M8 10L10 8"/>
+  </pattern>
+  <pattern id="sw-trim" width="45" height="9" patternUnits="userSpaceOnUse">
+    <path stroke="#908476" stroke-width=".78" d="M-5 5H50M10 8h8M22 1h16"/>
+  </pattern>
+  <pattern id="sw-chip" width="18" height="24" patternUnits="userSpaceOnUse">
+    <path stroke="#8f7f6e" stroke-width=".88" d="M-2 2l7 4M11 1l-8 9M9 9l6-1M14 3l4 3M2 12l3 5M9 11l6 6M11 13l-3 4M12 21l5-4M2 22l6-2M4 21l5 3"/>
+  </pattern>
+  <pattern id="sw-fiber" width="38" height="38" patternUnits="userSpaceOnUse">
+    <g stroke="#8c8379" stroke-width=".84">
+      <path d="M-1 1L1 -1M-1 39L39 -1M37 39L39 37M-1 20L20 -1M18 39L39 18M-1 18L18 -1M16 39L39 16"/>
+      <path d="M5 5l5 5M15 15l8 8M28 28l6 6M8 27l4 4M25 6l5 5"/>
+    </g>
+  </pattern>
+  <pattern id="sw-foam" width="23" height="20" patternUnits="userSpaceOnUse">
+    <rect width="23" height="20" fill="#f0d5bc" stroke="none"/>
+    <g stroke="#ac6240" stroke-width="1.05">
+      <circle cx="5" cy="5" r="3.5"/><circle cx="15" cy="7" r="2.2"/><circle cx="8" cy="16" r="2.25"/>
+      <path d="M-1 12h3M16 15l2-2M22 6h2M11 2h.1M3 17h.1M17 19h.1M20 8h.1M10 9h.1"/>
+    </g>
+  </pattern>
+  <path id="sw-leader" d="M76 75H212L355 141M76 221H136L206 289M76 425H134L297 321M724 487H659L371 320M724 398H655L457 327M724 192H658L595 295"/>
+  <path id="sw-sash" d="M300 59H326V119H419V134H428V196H417V217H400V200H380V204H370V194H312V173H292V186H276V159H269V145H284L296 70Z"/>
+  <path id="sw-frame" d="M302 223H347V214H369V230H382V220H401V234H419V222H439V201H449V215H466V279H450V294H423V290H420V294H363V282H350V294H310V283H301V271H287V246L301 239Z"/>
+</defs>
+<!-- Alignment axes and part boundaries -->
+<g stroke="#787d7c" stroke-width=".78" opacity=".82">
+  <path stroke-dasharray="21 4 3 4" d="M128 349H674M275 244V547M560 258V547"/>
+  <path d="M248 118H493M224 294H483M222 437H610M301 17V60M418 17V133M439 201H519"/>
+</g>
+<!-- Timber-framed wall below opening -->
+<g stroke-width="2.35">
+  <path fill="url(#sw-fiber)" d="M275 437H560V522H331l-5 7-8-14-5 7H275Z"/>
+  <path fill="url(#sw-wood)" d="M275 349H560V437H275Z"/>
+  <path stroke="#6c6051" stroke-width="1.35" d="M275 349L560 437M275 437L560 349"/>
+  <path fill="url(#sw-chip)" d="M252 349H275V522H252Z"/>
+  <path stroke-width="3.25" d="M249 349V522"/>
+  <path fill="url(#sw-fine)" d="M565 323H588V522H565Z"/>
+  <path stroke-width="1.2" d="M588 323H595V522H588Z"/>
+  <path stroke-width="3.25" d="M562 346V522"/>
+  <path fill="url(#sw-wood)" d="M162 349H193V343H205V349H216V440H207V433H191V439H162Q143 395 162 347Z"/>
+  <path fill="url(#sw-wood)" d="M161 443L187 442V439H193V437H203V443H216V522H155Q148 483 161 443Z"/>
+  <path stroke-width="1.5" d="M216 349H249V522H216Z"/>
+  <path stroke="#817565" stroke-width="1.1" stroke-dasharray="9 4" d="M221 349V522M244 349V522"/>
+  <path d="M141 522H313l5-7 8 14 5-7H610" stroke-width="1.3"/>
+</g>
+<!-- Glazing and sash -->
+<g stroke-width="1.6">
+  <path fill="#e6ebea" d="M328 34H335V110H328ZM359 29L366 40V110H359ZM390 34H397V110H390Z"/>
+  <path d="M319 34H354L358 28L366 40L370 34H406" stroke-width="1.3"/>
+  <path stroke="#879699" stroke-width="1.1" d="M330 47V97M361 47V97M392 47V97"/>
+  <path d="M335 94L339 89H355L359 94V101H335ZM366 94L370 89H386L390 94V101H366Z"/>
+  <path stroke-width=".95" d="M337 96H357M368 96H388M337 98H357M368 98H388"/>
+  <path fill="#3e4546" d="M335 101H359V110H335ZM366 101H390V110H366Z"/>
+  <path fill="url(#sw-fine)" d="M327 110H398V118H327Z"/>
+</g>
+<use href="#sw-sash" fill="#f9f7ef" stroke-width="2.45"/>
+<use href="#sw-sash" fill="url(#sw-wood)" stroke="none"/>
+<path stroke-width="2.2" fill="url(#sw-wood)" d="M399 75H409Q420 75 425 86L428 96V132H420V118H399Z"/>
+<path stroke-width="1.4" d="M296 118H326M326 118H419M324 124H419M309 157H428M305 163H421"/>
+<path fill="#232d32" stroke-width="1.45" d="M326 59H321V70H328V56ZM398 74L407 78V83H397Z"/>
+<!-- Sash weather bar, frame and gasket profiles -->
+<g stroke-width="2.1" fill="#fbfaf6">
+  <path d="M297 62L312 62V64H304L290 150H280V165H269V145H282Z"/>
+  <path d="M284 183H293V175H305V181H311V193H282V182Z" fill="#232d32"/>
+  <path d="M408 217V221H398V215H403V208H408Z" fill="#232d32"/>
+  <path d="M420 196H429V188H437V175H441V197H420Z"/>
+  <path fill="#232d32" d="M430 198H442V206H438V202H431V206H422V201Z"/>
+  <path fill="#f2f4f1" d="M251 206L303 188V197H321V203H342V201H349V211H342V208H333V224H325V208H320V222H310V205L259 211V239H249V235H253V213H247V209Z"/>
+</g>
+<use href="#sw-frame" fill="#f9f7ef" stroke-width="2.55"/>
+<use href="#sw-frame" fill="url(#sw-wood)" stroke="none"/>
+<g stroke-width="1.2">
+  <path d="M327 223V282M332 223V282M382 222V294M403 236V294M409 236V294M439 222V294"/>
+  <path fill="#232d32" d="M372 205H388V210H384V220H376V210H372Z"/>
+  <path d="M368 203V222H381M387 203H398M439 215H461M301 259H316V264H301"/>
+</g>
+<!-- Flashing slopes to the street on the left -->
+<g stroke-width="1.9">
+  <path fill="#dbe0df" d="M296 259H303V276L102 309V340L90 351L87 347L97 337V305L296 272Z"/>
+  <path d="M110 308L234 287L235 293L111 314Z" stroke-width="1.1" fill="url(#sw-fine)"/>
+  <path fill="url(#sw-fine)" d="M253 286L287 281V347H253Z"/>
+</g>
+<!-- Interior sill -->
+<path fill="url(#sw-trim)" stroke-width="2.4" d="M452 280H664Q674 280 674 290V326Q674 333 666 333H646V322H467V292H452Z"/>
+<path stroke-width="1.15" d="M465 285H663Q669 285 669 292V324M649 329H666M609 321V316H618V321"/>
+<path fill="url(#sw-fine)" stroke-width="1.9" d="M514 322H559V346H514Z"/>
+<path d="M467 270V278H476L467 271Z" fill="#232d32"/>
+<!-- Insulation, seal joint and upstands -->
+<g stroke="#a33b23" stroke-width="2.2">
+  <path fill="url(#sw-foam)" d="M308 295H451V310Q452 319 457 327Q461 335 460 345H303L305 321Z"/>
+  <path fill="#b25134" d="M295 295H309L305 322L303 345H294Q301 322 295 295Z"/>
+  <path d="M304 285L299 287L295 295M294 345H277" stroke-width="3.8"/>
+  <path stroke-width="4.6" d="M451 294V310Q452 319 457 327Q461 335 460 345L562 346"/>
+</g>
+<g stroke-width="1.6">
+  <path stroke="#817565" stroke-dasharray="6 3" d="M390 295V345M421 295V345"/>
+  <path stroke="#cb643b" stroke-width="1" d="M311 299H444M309 341H451"/>
+</g>
+<!-- Registered callouts -->
+<use href="#sw-leader" stroke="#fcfaf5" stroke-width="3.8" stroke-linejoin="round"/>
+<use href="#sw-leader" stroke-width="1.35" stroke-linejoin="round"/>
+<g fill="#232d32" stroke="#fcfaf5" stroke-width="1">
+  <circle cx="355" cy="141" r="3"/><circle cx="206" cy="289" r="3"/>
+  <circle cx="297" cy="321" r="3"/><circle cx="371" cy="320" r="3"/>
+  <circle cx="457" cy="327" r="3"/><circle cx="595" cy="295" r="3"/>
+</g>
+<g fill="#fdfbf6" stroke-width="1.75">
+  <circle cx="59" cy="75" r="17"/><circle cx="59" cy="221" r="17"/><circle cx="59" cy="425" stroke="#a33b23" r="17"/>
+  <circle cx="741" cy="487" stroke="#a33b23" r="17"/><circle cx="741" cy="398" stroke="#a33b23" r="17"/><circle cx="741" cy="192" r="17"/>
+</g>
+<g fill="#232d32" stroke="none" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="600">
+  <text x="59" y="82">1</text><text x="59" y="228">2</text><text x="59" y="432" fill="#a33b23">3</text>
+  <text x="741" y="494" fill="#a33b23">4</text><text x="741" y="405" fill="#a33b23">5</text><text x="741" y="199">6</text>
+</g>
+</svg>
