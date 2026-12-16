@@ -199,7 +199,6 @@ body:has(dialog[open]){overflow:hidden}
  .toolbar .quiet,.toolbar .btn{font-size:.88rem}
  #agecontrols{justify-content:space-between;gap:7px}
  #agecontrols button{font-size:.83rem}
- .yearpic img{aspect-ratio:1.56}
 }
 @media(max-width:370px){
  .brand{width:115px}
