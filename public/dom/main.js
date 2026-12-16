@@ -1,5 +1,5 @@
 import {setupContact} from './contact.js'
-import {questions} from './story.js'
+import {questions,archivedIds} from './story.js'
 const find=(s,root=document)=>root.querySelector(s)
 const all=(s,root=document)=>[...root.querySelectorAll(s)]
 const key='nowitsky.questions.v1'
@@ -33,7 +33,7 @@ redraw()
 function drawList(){
  find('#copyState').replaceChildren()
  find('#copyList').hidden=!saved.size
- find('#savedList').innerHTML=saved.size?items().map(q=>`<div class="saved"><a href="#detal-${q.id}">${q.ask}</a><button class="round" data-remove="${q.id}" aria-label="Убрать вопрос «${q.title}»">${icon('close')}</button></div>`).join(''):
+ find('#savedList').innerHTML=saved.size?items().map(q=>`<div class="saved">${archivedIds.has(q.id)?`<span>${q.ask}</span>`:`<a href="#detal-${q.id}">${q.ask}</a>`}<button class="round" data-remove="${q.id}" aria-label="Убрать вопрос «${q.title}»">${icon('close')}</button></div>`).join(''):
  `<p>Сюда можно собрать вопросы для встречи с подрядчиком. Откройте интересующую тему и нажмите «Сохранить вопрос».</p>
  <button type="button" class="link" data-preset>Добавить пять вопросов для первой встречи ${icon('plus')}</button>
  <a href="#ustroystvo" class="link">Выбрать вопросы по главам ${icon('down')}</a>`
@@ -62,7 +62,7 @@ function calc(){
  const sum=240000+checked.reduce((a,e)=>a+Number(e.dataset.extra),0)
  const money=n=>n.toLocaleString('ru-RU')+' ₽'
  find('#amount').textContent=money(sum)
- find('#result').textContent=checked.length===2?'При одинаковом составе работ смета Б дешевле на 5 000 ₽.':('Разница '+money(265000-sum)+'. '+(!checked.length?'В смете А пока нет двух работ.':extras[0].checked?'В смете А ещё нет отделки откосов.':'В смете А ещё нет доставки.'))
+ find('#result').textContent=checked.length===2?'При одинаковом составе работ смета Б дешевле на 5 000 ₽.':('Разница '+money(265000-sum)+'. '+(!checked.length?'В смете А пока нет доставки и ступеней.':extras[0].checked?'В смете А ещё нет ступеней.':'В смете А ещё нет доставки.'))
 }
 extras.forEach(e=>e.addEventListener('change',calc))
 calc()
@@ -133,7 +133,7 @@ document.addEventListener('click',e=>{
   const btns=all('[data-remove]')
   ;(btns[Math.min(index,btns.length-1)]||find('[data-preset]'))?.focus({preventScroll:true})
  }
- if('preset'in d){[2,7,12,17,24].forEach(n=>toggle(n));drawList()}
+ if('preset'in d){[1,7,12,22,29].forEach(n=>toggle(n));drawList()}
  if(el.tagName==='A'&&el.hash&&el.origin===location.origin){
   const node=document.getElementById(el.hash.slice(1))
   if(node){
@@ -151,7 +151,8 @@ for(const det of all('.item'))det.addEventListener('toggle',()=>{
  const root=det.closest('.faq')
  find('[data-openall]',root).textContent=find('details:not([open])',root)?'Раскрыть все':'Свернуть все'
 })
-const oldLinks={otdelka:'ustroystvo','detal-34':'master','detal-35':'master','detal-36':'master','detal-33':'master',semya:'master'}
+const oldLinks={okna:'smeta','list-1':'ustroystvo','list-4':'smeta',otdelka:'ustroystvo','detal-34':'master','detal-35':'master','detal-36':'master','detal-33':'master',semya:'master'}
+for(const n of archivedIds)oldLinks['detal-'+n]=n===2?'ustroystvo':'smeta'
 // Links from the earlier site and shared plans still need its configurator.
 // Only redirect known section identifiers from the root, leaving the guide intact.
 const previousSections=new Set('craft14 quote12 renovate capital season brief studio principles built xray my-home ownership homeStory11 care about facade9 growth11 extensions years7teaser game6call packages check10 challenge10 process12 ideas6'.split(' '))

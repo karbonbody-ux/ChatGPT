@@ -1,7 +1,7 @@
 // Rebuild the complete static article with Node 22.12+ using node tools/build-dom.mjs.
 // Keep the question IDs stable for shared links and local bookmarks.
 import fs from 'node:fs'
-import {chapters,questions} from '../public/dom/story.js'
+import {chapters,questions,archivedIds} from '../public/dom/story.js'
 const target=new URL('../public/dom.html',import.meta.url)
 const siteOrigin=new URL(process.env.NOWITSKY_SITE_URL || 'https://chat-gpt-bice-rho.vercel.app/').origin
 const header=`<!doctype html>
@@ -10,7 +10,7 @@ const header=`<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Новицкий. Интеллектуальная ручная работа.</title>
-<meta name="description" content="Александр Новицкий и его бригада строят индивидуальные каркасные дома. Посмотрите, что скрыто за отделкой, сравните две сметы и подготовьте вопросы к встрече.">
+<meta name="description" content="Александр Новицкий и его бригада строят индивидуальные каркасные дома. Примерьте на себя день за городом, соберите пожелания к дому и сравните сметы.">
 <meta name="theme-color" content="#faf9f6">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${siteOrigin}/">
@@ -22,7 +22,7 @@ const header=`<!doctype html>
 <meta property="og:site_name" content="Новицкий">
 <meta property="og:url" content="${siteOrigin}/">
 <meta property="og:title" content="Новицкий. Интеллектуальная ручная работа.">
-<meta property="og:description" content="Как устроен каркасный дом, как сверить смету и на чём можно сэкономить. Разбираем узлы вместе с Александром Новицким.">
+<meta property="og:description" content="Зачем вам дом? Проживите обычный вторник за городом и соберите пожелания к будущему дому вместе с Александром Новицким.">
 <meta property="og:image" content="${siteOrigin}/dom/art/master-workshop.webp">
 <link rel="icon" href="./brand/logo.svg" type="image/svg+xml">
 <link rel="preload" href="./dom/art/master-workshop.webp" as="image" fetchpriority="high">
@@ -50,18 +50,13 @@ const header=`<!doctype html>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
 </defs></svg>`
 const references={
- sp:['СП 31-105-2002, рис. 7-1, пп. 7.2.13–15','https://meganorm.ru/Data2/1/4294846/4294846938.htm'],
  air:['DuPont, СТО 13239004–001–2015, разд. 6.3','https://unikma.ru/upload/iblock/c47/cto_tyvek_20171.pdf#page=36'],
  vapour:['СП 31-105-2002, п. 9.3.1.2','https://meganorm.ru/Data2/1/4294846/4294846938.htm'],
  hanger:['Рабочий лист Simpson Strong-Tie SAE300','https://www.simpson.fr/sites/default/files/field_media_file_1/2025/09/10/060306/c-sae300-2d0-np-jtb-fn-fr.pdf'],
- sill:['ТИЗОЛ, разд. 6, лист 4, узел 6','https://tizol.com/storage/3592/albom-texresenii-po-stroitelnoi-izolyacii.pdf#page=169'],
- gost:['ГОСТ 30971-2012, рис. В.9','https://www.sazi-group.ru/pdf/gost_30971-12.pdf#page=33']
 }
 const sheets=[
- {file:'opening', title:'Каркас оконного проёма',subtitle:'Вид со стороны фасада',alt:'Над проёмом идёт перемычка. По краям она опирается на стойки, под окном видны короткие стойки.',labels:['Перемычка над окном','Стойки по краям проёма','Подоконная доска и короткие стойки','Жёсткая обшивка'],note:'L — ширина проёма между стойками. Сечение перемычки определяют расчётом.',refs:['sp'], heading:'Как сделать окно шире',text:'Представьте, что вместо двух узких окон вы хотите одно широкое. Между окнами больше нет стойки. На чертеже красным показана балка, которая теперь должна перекрыть весь проём.',ids:[2,1,3,4]},
- {file:'wall',title:'Наружная стена',subtitle:'Вертикальный и горизонтальный разрезы',alt:'Слои от отделки комнаты до фасада. Внутренняя пароизоляция за поперечным утеплением. Снаружи по стойкам ОСП, мембрана, обрешётка и облицовка.',labels:['Внутренняя отделка','Поперечное утепление','Tyvek AirGuard SD5','Стойки и вата ROCKWOOL','Плита ОСП по стойкам','Tyvek HouseWrap','Вентиляционный зазор','Обрешётка 90 × 20 мм','Вертикальная облицовка'],note:'Вариант нашей стены. Положение пароизоляции между слоями утепления проверяют расчётом для конкретного дома.',refs:['air','vapour'], heading:'Как стена сохраняет тепло',text:'Поперёк стоек изнутри укладываем ещё один слой каменной ваты. Через дерево тепло уходит быстрее, чем через вату. Второй слой закрывает стойки и уменьшает эти потери. В этой же зоне можно разместить проводку. Отдельного пустого зазора под неё в этой стене нет.',ids:[5,6,7,8,9,10,11]},
- {file:'hanger',title:'Опора балки перекрытия',subtitle:'Пример соединения двух балок',alt:'Торец балки перекрытия опирается на стальной башмак, прикреплённый к боковой грани несущей балки.',labels:['Несущая балка','Балка перекрытия','Стальная опора Simpson SAE300','Крепёж к несущей балке'],note:'Пример из каталога Simpson Strong-Tie. Вид опоры и крепёж подбирают по проекту.',refs:['hanger'],heading:'Что держит конец балки',text:'Посмотрите на стальную деталь под концом балки. Это опора, или «башмак». Её работа зависит от крепежа. По чертежу производителя я проверяю, какие гвозди нужны и где их ставить.',ids:[16,12,13,14,15,17,18,19]},
- {file:'sill',title:'Низ оконного блока',subtitle:'Разрез через раму и подоконник',alt:'Слева показан наружный отлив с уклоном от окна, посередине монтажный шов, справа внутренний подоконник.',labels:['Оконный блок','Наружный отлив','Защита шва снаружи','Монтажная пена','Пароизоляционная лента','Подоконник'],note:'Пример нижнего примыкания. Материалы для шва и способ крепления выбирают с учётом окна и конструкции стены.',refs:['sill','gost'],heading:'Что находится под рамой',text:'Слева на чертеже улица. Под окном виден наклонный отлив. По нему дождевая вода стекает от стены. Под рамой остаётся промежуток между окном и стеной. В этом примере его заполняют пеной и защищают с двух сторон. В смете стоит найти материалы и работу по всем трём слоям шва.',ids:[23,20,21,22,24,25]},
+ {file:'wall',title:'Наружная стена',subtitle:'Вертикальный и горизонтальный разрезы',alt:'Слои от отделки комнаты до фасада. Внутренняя пароизоляция за поперечным утеплением. Снаружи по стойкам ОСП, мембрана, обрешётка и облицовка.',labels:['Внутренняя отделка','Поперечное утепление','Tyvek AirGuard SD5','Стойки и вата ROCKWOOL','Плита ОСП по стойкам','Tyvek HouseWrap','Вентиляционный зазор','Обрешётка 90 × 20 мм','Вертикальная облицовка'],note:'Вариант нашей стены. Положение пароизоляции между слоями утепления проверяют расчётом для конкретного дома.',refs:['air','vapour'], heading:'Как стена сохраняет тепло',text:'Поперёк стоек изнутри укладываем ещё один слой каменной ваты. Через дерево тепло уходит быстрее, чем через вату. Второй слой закрывает стойки и уменьшает эти потери. В этой же зоне можно разместить проводку. Отдельного пустого зазора под неё в этой стене нет.',ids:[5,1,3,4,6,7,8,9,10,11]},
+ {file:'hanger',title:'Опора балки перекрытия',subtitle:'Пример соединения двух балок',alt:'Торец балки перекрытия опирается на стальной башмак, прикреплённый к боковой грани несущей балки.',labels:['Несущая балка','Балка перекрытия','Стальная опора Simpson SAE300','Крепёж к несущей балке'],note:'Пример из каталога Simpson Strong-Tie. Вид опоры и крепёж подбирают по проекту.',refs:['hanger'],heading:'Что держит конец балки',text:'Посмотрите на стальную деталь под концом балки. Это опора, или «башмак». Её работа зависит от крепежа. По чертежу производителя я проверяю, какие гвозди нужны и где их ставить.',ids:[16,12,13,14,15,18,19,22]},
  {file:'plan',title:'Два размера террасы',subtitle:'План с расстановкой мебели',alt:'План террасы шириной пять метров. При глубине три метра остаются стол, четыре стула и проход. Ещё метр двадцать показаны пунктиром.',labels:['Стол и четыре стула','Проход от двери','Дополнительный настил, 6 м²'],note:'Эскиз для сравнения. Размеры в миллиметрах. Расположение опор и ступеней нужно проверить для участка.',refs:[],heading:'Терраса на четыре места',text:'При ширине 5 м и глубине 4,2 м получаем 21 м². Уменьшим глубину до 3 м. Стол и стулья помещаются, а настила нужно на 6 м² меньше. Экономию в рублях узнаем после пересчёта основания и ступеней.',ids:[29,26,27,28,30,31,32]}
 ]
 const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`
@@ -69,7 +64,8 @@ const two=n=>String(n).padStart(2,'0')
 const logo=tone=>`<a class="brand" href="#nachalo" aria-label="Новицкий. В начало"><img src="./brand/novitskiy-logo-${tone}.svg" alt="Новицкий. Интеллектуальная ручная работа." width="412" height="104"></a>`
 const call=(label='Обсудить дом')=>`<button type="button" class="button ink" data-dialog="contact">${label}${icon('link')}</button>`
 const close=`<button type="button" class="round" data-close aria-label="Закрыть">${icon('close')}</button>`
-const menus=chapters.map((c,i)=>`<a href="#${c.slug}"><span class="num">${two(i+1)}</span><span>${c.short}</span></a>`).join('')
+const chapterLink=c=>c.href||'#'+c.slug
+const menus=chapters.map((c,i)=>`<a href="${chapterLink(c)}"><span class="num">${two(i+1)}</span><span>${c.short}</span></a>`).join('')
 function topic(n,open){
  const q=questions[n-1]
  return `<details id="detal-${n}" class="item" ${open?'open':''}>
@@ -81,11 +77,13 @@ function topic(n,open){
   </div>
  </details>`
 }
-function sheet(k){
+function sheet(file){
+ const k=sheets.findIndex(s=>s.file===file)
  const s=sheets[k]
- return `<article class="lesson" id="list-${k+1}" aria-labelledby="name-${k}">
+ const id={wall:2,hanger:3,plan:5}[file]
+ return `<article class="lesson" id="list-${id}" aria-labelledby="name-${k}">
   <figure class="sheet">
-   <figcaption><div><span class="tag">${k===4?'План':'Узел'} ${two(k+1)}</span><h4>${s.title}</h4></div>
+   <figcaption><div><span class="tag">${file==='plan'?'План 01':'Узел '+two(k+1)}</span><h4>${s.title}</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «${s.title}»">${icon('zoom')}</button>
    </figcaption>
    <button type="button" class="plate" data-zoom aria-label="Открыть чертёж «${s.title}» на весь экран"><img src="./dom/art/${s.file}.svg" width="800" height="560" loading="lazy" alt="${s.alt}"></button>
@@ -98,37 +96,42 @@ function sheet(k){
   </div>
  </article>`
 }
-const calc=`<aside id="okna" class="calc">
- <div><span class="tag">Пример сравнения</span><h3>Какое окно дешевле?</h3><p>У первого подрядчика ниже начальная цена. Второй сразу включил доставку и откосы. Отметьте обе работы, чтобы сравнить одинаковый результат.</p><small>Суммы условные. Это пример расчёта.</small></div>
+const calc=`<aside id="smeta" class="calc">
+ <div><span class="tag">Пример сравнения</span><h3>Сколько стоит терраса?</h3><p>Первый подрядчик посчитал основание и настил. Второй сразу включил доставку и ступени. Добавьте их к первой смете и сравните итоговые суммы.</p><small>Суммы условные. Это пример расчёта.</small></div>
  <div class="offers">
   <div class="pair"><b>Смета А</b><span>240 000 ₽</span></div>
   <label class="pair"><input type="checkbox" data-extra="10000"><span>Доставка</span><span>+ 10 000 ₽</span></label>
-  <label class="pair"><input type="checkbox" data-extra="20000"><span>Отделка откосов</span><span>+ 20 000 ₽</span></label>
+  <label class="pair"><input type="checkbox" data-extra="20000"><span>Ступени</span><span>+ 20 000 ₽</span></label>
   <div class="pair total"><b>Итого по А</b><output id="amount">240 000 ₽</output></div>
   <div class="pair"><b>Смета Б со всеми работами</b><span>265 000 ₽</span></div>
-  <p role="status" id="result">Разница 25 000 ₽. В смете А пока нет двух работ.</p>
+  <p role="status" id="result">Разница 25 000 ₽. В смете А пока нет доставки и ступеней.</p>
  </div>
 </aside>`
+const bodies={zachem:'',economy:sheet('plan'),ustroystvo:sheet('wall'),raznica:sheet('hanger')+calc,master:''}
 function chapter(c,i){
- const body=[sheet(0)+sheet(1),sheet(2),sheet(3)+calc,sheet(4),''][i]
+ const body=bodies[c.slug]
+ if(body===undefined)throw Error('Missing chapter '+c.slug)
+ const title=c.href?`<a href="${c.href}">${c.title}</a>`:c.title
  return `<section class="chapter" id="${c.slug}">
   <header class="chapterHead">
    <img src="./dom/art/${c.img}.webp" width="1672" height="941" alt="${c.alt}" loading="lazy">
    <div class="wrap coverTitle">
     <span class="tag line">Глава ${two(i+1)} / 05</span>
-    <h2>${c.title}</h2>
+    <h2>${title}</h2>
    </div>
   </header>
   <div class="wrap">
    <div class="chapterIntro"><p>${c.lead}</p>
-    ${i===4?`<div class="actions">${call('Написать Александру')}<button type="button" class="link" data-dialog="questions">Список вопросов ${icon('save')}</button></div>`:''}
+    ${c.href?`<div class="actions"><a class="button rust" href="${c.href}">Читать главу ${icon('open')}</a><a class="link" href="${c.href}#myhome">Мой будущий дом ${icon('save')}</a></div>`:''}
+    ${c.slug==='master'?`<div class="actions">${call('Написать Александру')}<button type="button" class="link" data-dialog="questions">Список вопросов ${icon('save')}</button></div>`:''}
    </div>
    ${body}
   </div>
  </section>`
 }
 const ids=sheets.flatMap(s=>s.ids)
-if(ids.length!==questions.length || questions.some(q=>!ids.includes(q.id)))throw Error('Check topic coverage')
+const active=questions.filter(q=>!archivedIds.has(q.id))
+if(ids.length!==active.length || active.some(q=>!ids.includes(q.id)))throw Error('Check topic coverage')
 const html=header+`
 <a class="skip" href="#content">К содержанию</a>
 <header class="mast"><div class="wrap top">
@@ -149,8 +152,8 @@ const html=header+`
    </div>
   </header>
   <div class="wrap chapterIntro">
-   <p id="alexander">Я Александр Новицкий. Вместе со своей бригадой строю индивидуальные каркасные дома. Покажу, во что стоит вложиться сразу и что можно оставить на потом.</p>
-   <div class="actions"><a class="button rust" href="#ustroystvo">Как устроен дом ${icon('down')}</a><a class="link" href="#smeta">Разобрать смету ${icon('link')}</a></div>
+   <p id="alexander">Я Александр Новицкий. Вместе со своей бригадой строю индивидуальные каркасные дома. Начнём с того, как вы хотите жить. А потом разберём планировку, устройство дома и смету.</p>
+   <div class="actions"><a class="button rust" href="/zachem-vam-dom.html">Зачем вам дом? ${icon('open')}</a><a class="link" href="#smeta">Разобрать смету ${icon('link')}</a></div>
   </div>
  </div>
  <nav id="content" class="wrap chapterList" aria-label="Пять глав">${menus}</nav>
@@ -164,7 +167,8 @@ const html=header+`
 <dialog class="drawer" id="contents" aria-labelledby="indexTitle">
  <div class="inner"><div class="dialogTop"><h2 id="indexTitle">Главы</h2>${close}</div>
  <a class="homeGo" href="#nachalo">К началу ${icon('up')}</a>
- ${chapters.map((c,i)=>`<a href="#${c.slug}" class="entry"><img alt="" src="./dom/art/${c.img}.webp" width="86" height="66" loading="lazy"><div><small>Глава ${two(i+1)}</small>${c.title}</div>${icon('down')}</a>`).join('')}
+ ${chapters.map((c,i)=>`<a href="${chapterLink(c)}" class="entry"><img alt="" src="./dom/art/${c.img}.webp" width="86" height="66" loading="lazy"><div><small>Глава ${two(i+1)}</small>${c.title}</div>${icon(c.href?'open':'down')}</a>`).join('')}
+ <a class="link" href="/zachem-vam-dom.html#myhome">${icon('save')} Мой будущий дом</a>
  <button class="link" data-dialog="questions">${icon('save')} Мои вопросы</button>
  </div></dialog>
 <dialog class="drawer" id="questions" aria-labelledby="questionsTitle"><div class="inner"><div class="dialogTop"><h2 id="questionsTitle">Мои вопросы</h2>${close}</div><div id="savedList"></div><div class="actions">${call()}<button class="link" id="copyList">${icon('copy')} Скопировать</button></div><p id="copyState" role="status"></p></div></dialog>

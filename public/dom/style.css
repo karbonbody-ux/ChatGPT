@@ -110,10 +110,14 @@ label.pair{cursor:pointer}
 .pair input{accent-color:var(--copper);width:20px;height:20px;margin:0;flex:none}
 .total{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;font-weight:700}
 .calc #result{margin-top:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:700;color:var(--copper);font-size:.95rem}
-#master{padding-bottom:0}
-:is(#chertezh,#master) .chapterIntro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);border:none}
+#master,#zachem{padding-bottom:0}
+#zachem{--subject:57% 5%}
+#zachem .chapterIntro p{max-width:34em}
+#zachem h2 a:after{content:"";position:absolute;inset:0}
+#zachem h2 a:focus-visible{outline:3px solid currentColor;outline-offset:6px}
+:is(#chertezh,#zachem,#master) .chapterIntro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);border:none}
 #master .chapterIntro p{max-width:34em}
-:is(#chertezh,#master) .actions{flex:none}
+:is(#chertezh,#zachem,#master) .actions{flex:none}
 .base{gap:22px;padding-block:42px}
 footer{background:#262320;color:#fffaf2;font-size:.955rem}
 .hotline{display:grid;gap:6px}
@@ -164,8 +168,8 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .actions{gap:20px}
  .chapterList a+a:before{margin-right:1vw}
  .chapterList a{font-size:.94rem}
- :is(#chertezh,#master) .chapterIntro{display:block}
- :is(#chertezh,#master) .actions{margin-top:25px}
+ :is(#chertezh,#zachem,#master) .chapterIntro{display:block}
+ :is(#chertezh,#zachem,#master) .actions{margin-top:25px}
  .legend{gap:9px}
  .calc{grid-template-columns:1fr 1.25fr}
 }
@@ -238,7 +242,7 @@ dialog::backdrop{background:rgba(22,19,16,.58)}
  .calc p{font-size:1rem}
  .offers{padding:15px}
  .pair{font-size:.88rem;gap:8px}
- :is(#chertezh,#master) .actions{margin-top:20px}
+ :is(#chertezh,#zachem,#master) .actions{margin-top:20px}
  .base{display:grid;grid-template-columns:1fr auto;gap:24px 10px;padding-block:30px}
  .base .round{grid-area:1/2;justify-self:end}
  .base .brand{width:172px}
