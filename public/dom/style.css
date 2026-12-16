@@ -218,3 +218,51 @@ h1,h2,h3{font:400 1em/1.06 Lora,Georgia,serif;letter-spacing:-.05em;text-wrap:ba
 @media(max-aspect-ratio:1/1){#pic-home.mobile{height:100%;object-position:50% 25%;mask-image:none;transform-origin:78% 17%}}
 @media(max-aspect-ratio:1/1) and (min-width:661px){#pic-home.mobile{object-position:50% 10%}}
 [data-photo=patio] .bubble p{font-size:6.5cqw}
+
+/* The drawing, pencil and eye contact share a single, stationary camera. */
+#take{position:absolute;inset:0;opacity:0;overflow:hidden;background:#211810;transition:opacity .32s}
+#take.visible{opacity:1}
+#cinema #take img,#cinema #take video{position:absolute;inset:0;margin:auto;display:block;width:100%;height:100%;object-fit:cover;object-position:34% 32%;mask-image:none;opacity:1;transition:none}
+#cinema #take video{opacity:0}
+#cinema #take.ready video{opacity:1}
+#cinema #take.ready img{opacity:0}
+[data-take] .bubble{left:4vw;top:max(calc(var(--top) + 52px),13%);width:min(35vw,56svh);translate:0;aspect-ratio:2.19;transform-origin:98% 76%}
+[data-take] .bubble .deskPaper{display:block}
+[data-take] .bubble .mobilePaper{display:none}
+[data-take][data-photo=pencil][data-film] #scene{opacity:clamp(0,calc(1.55 - 5 * var(--pose)),1)}
+[data-take] .cue{position:absolute;left:50%;translate:-50%;opacity:0;transition:opacity .18s}
+[data-take][data-film] .cue{opacity:clamp(0,calc(1 - var(--pose) * 8),1)}
+[data-take]:has(.running) .cue{opacity:0}
+.watch{min-width:9.5em;gap:.52em}
+.watch svg{width:1.46em;height:1.46em;flex-shrink:0;fill:currentColor}
+.watch circle{fill:none;stroke:#3620123d;stroke-width:1.6}
+.watch circle+circle{transform:rotate(-90deg);transform-origin:center;stroke:var(--accent);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--pose,0))}
+.watch.still svg,.watch.running .playGlyph,.watch:not(.running) .pauseGlyph{display:none}
+@media(max-aspect-ratio:11/10),(min-aspect-ratio:186/100){
+ #take::before{content:'';position:absolute;inset:-50px;background:url(art/pencil.webp) center/cover;filter:blur(38px);opacity:.38}
+}
+@media(min-aspect-ratio:186/100){
+ #cinema #take img,#cinema #take video{width:186vh;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+}
+@media(max-aspect-ratio:11/10){
+ /* Reserve the lower part of the screen for the comic bubble. Keeping the
+    picture at most 88vw tall preserves both ends of the pencil in portrait. */
+ [data-take],#take{
+  --reply-w:min(90vw,54svh,650px);
+  --frame-h:min(88vw,calc(100% - var(--top) - var(--bottom) - 108px - var(--reply-w) / 2.15));
+  --frame-y:calc((100% - var(--frame-h) - var(--reply-w) / 2.15 + var(--top) - var(--bottom)) / 2)
+ }
+ #cinema #take img,#cinema #take video{margin:0;top:var(--frame-y);height:var(--frame-h);mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
+ [data-take] .bubble{left:50%;translate:-50% 0;top:calc(var(--frame-y) + var(--frame-h));width:var(--reply-w);transform-origin:65% 4%;aspect-ratio:2.15}
+ [data-take] .bubble .deskPaper{display:none}
+ [data-take] .bubble .mobilePaper{display:block}
+ [data-take][data-photo=pencil][data-film] #scene{opacity:clamp(0,calc(5 - var(--pose) * 5.4),1)}
+}
+@media(max-width:710px){
+ [data-take] .cue{display:none}
+ .pageNav .watch{padding:0 1em;min-width:8.8em}
+}
+@media(max-width:370px){
+ [data-take] .pageNav{gap:9px}
+ .pageNav .watch{font-size:.865rem;min-width:8.4em;padding:0 .82em}
+}

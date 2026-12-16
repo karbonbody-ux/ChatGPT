@@ -4,6 +4,7 @@ import {compare,moveCompare} from './compare.js'
 import {estimate,moveEstimate} from './estimate.js'
 import {saving,moveSaving} from './saving.js'
 import {setupContact} from './contact.js'
+import {setupMotion,watchButton} from './motion.js'
 const $=q=>document.querySelector(q)
 const stage=$('#stage'),scene=$('#scene'),bar=$('#bar'),track=$('#track')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -37,10 +38,11 @@ const home=$('#pic-home'), coverHTML=scene.innerHTML, openingNav=bar.innerHTML
 const imageNodes={home}
 for(const [id,alt] of Object.entries(images)){
  const el=new Image()
- el.id='pic-'+id;el.alt=alt;el.decoding='async';el.setAttribute('aria-hidden','true');el.fetchPriority=(id==='pencil'||id==='master')?'auto':'low'
+ el.id='pic-'+id;el.alt=alt;el.decoding='async';el.setAttribute('aria-hidden','true');el.fetchPriority='low'
  el.src='./dom/art/'+id+'.webp';$('#cinema').append(el);imageNodes[id]=el
 }
 $('#atmos').innerHTML=Array.from({length:42},(_,i)=>'<i style="left:'+((i*43.31)%92)+'%;top:'+((i*77.74)%78+10)+'%;width:'+(i%3+1)+'px;height:'+(i%3+1)+'px;--delay:-'+i*.71+'s;--d:'+(i%5+4)+'s"></i>').join('')
+const motion=setupMotion(stage,reduced,resetMotion)
 const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 const key='nowitsky.questions.v1'
 const initial=read(key)
@@ -79,6 +81,7 @@ function questions(){
 }
 function closeDialog(){document.querySelector('dialog[open]')?.close()}
 function dialog(id){
+ stopRun()
  closeDialog();if(id==='contents')contents();if(id==='questions')questions()
  const el=document.getElementById(id);el.showModal();el.scrollTop=0
 }
@@ -101,9 +104,11 @@ function updateBill(){
 function footer(s,i){
  if(!i)return openingNav
  const c=chapters[s.chapter],pos=s.n&&c?' <span class="extra">·</span> '+(s.n-c.from+1)+' / '+(c.to-c.from+1):''
- return '<button class="minor" data-dialog="contents">'+icon('open')+'<span>'+(c?c.short:'Знакомство')+'</span>'+pos+'</button><div class="pageNav"><button class="quiet" data-go="prev">Назад</button><button class="cream pill" data-go="'+(i===last?'start':'next')+'">'+(i===last?'Сначала':s.kind==='cover'?'Открыть главу':'Дальше')+'</button></div>'
+ const next=i===1?watchButton:'<button class="cream pill" data-go="'+(i===last?'start':'next')+'">'+(i===last?'Сначала':s.kind==='cover'?'Открыть главу':'Дальше')+'</button>'
+ const hint=i===1?'<span class="scrolltip cue" aria-hidden="true"><i></i>Листайте вниз</span>':''
+ return '<button class="minor" data-dialog="contents">'+icon('open')+'<span>'+(c?c.short:'Знакомство')+'</span>'+pos+'</button>'+hint+'<div class="pageNav"><button class="quiet" data-go="prev">Назад</button>'+next+'</div>'
 }
-let current=-1,step=1,activeDraw,anim=0,lastP=-1,fromButton=false
+let current=-1,step=1,takeStep=1,activeDraw,anim=0,lastP=-1,fromButton=false,run=0
 function draw(p){
  if(!activeDraw)return
  lastP=p
@@ -121,7 +126,7 @@ function show(i,animate=false){
  cancelAnimationFrame(anim);current=i;activeDraw=null;lastP=-1
  const s=slides[i]
  stage.dataset.kind=s.kind;stage.dataset.photo=s.img
- Object.entries(imageNodes).forEach(([id,im])=>{im.classList.toggle('visible',id===s.img);im.setAttribute('aria-hidden',String(id!==s.img))})
+ Object.entries(imageNodes).forEach(([id,im])=>{im.classList.toggle('visible',id===s.img&&(i<1||i>3));im.setAttribute('aria-hidden',String(id!==s.img))})
  $('#atmos').hidden=s.kind==='page'||s.kind==='cost'
  const c=chapters[s.chapter]
  if(s.kind==='start')scene.innerHTML=coverHTML
@@ -139,19 +144,29 @@ function show(i,animate=false){
  if(s.kind==='end')scene.innerHTML='<div class="caption final"><span class="kicker">Александр Новицкий</span><h2>Дом для жизни.<br>С расчётом на годы.</h2><p>Вы должны понимать, за что платите. Давайте разберём ваш план и решим, что сделать сейчас, а что оставить на потом.</p><button class="pill cream" data-dialog="contact">Обсудить свой дом</button></div>'
  const focusKey=bar.contains(document.activeElement)?document.activeElement.dataset.go:null
  bar.innerHTML=footer(s,i)
+ if(i===1)motion.controls(Boolean(run))
  if(focusKey)bar.querySelector('[data-go="'+focusKey+'"]')?.focus({preventScroll:true})
  $('#read').textContent=s.kind==='talk'?$('.bubble p').innerText:s.title
  try{history.replaceState(null,'','#'+s.id)}catch{}
 }
 let xprev=-1
+// Only the desk sequence needs a longer scroll distance. Inverse mappings keep
+// chapter links, resize, keyboard and finger movement on the same coordinates.
+const pixels=x=>x<=1?x*step:x<=2?step+(x-1)*takeStep:(x-1)*step+takeStep
+function position(y){
+ const x=y<=step?y/step:y<=step+takeStep?1+(y-step)/takeStep:1+(y-takeStep)/step
+ // On a zoomed display scrollTo can land a fraction of a pixel before a stop.
+ const nearest=Math.round(x)
+ return Math.abs(y-pixels(nearest))<1?nearest:x
+}
 function render(){
- const x=Math.max(0,Math.min(last,scrollY/step))
+ const x=Math.max(0,Math.min(last,position(scrollY)))
  if(Math.abs(xprev-x)<.00001)return
  const i=Math.min(last,Math.floor(x+.00001)),t=clamp(x-i)
  const program=fromButton;fromButton=false
  xprev=x
  show(i,program)
- const s=slides[i]
+ motion.render(x,program||Boolean(run))
  if(activeDraw&&!program){cancelAnimationFrame(anim);draw(.08+.92*clamp(t/.84))}
  $('.progress div').style.transform='scaleX('+(x/last)+')'
  if(!reduced.matches&&i===0){
@@ -162,18 +177,80 @@ function render(){
  }
  if(i!==0)home.style.transform=''
 }
-function go(i){
+function stopRun(){
+ if(!run)return
+ cancelAnimationFrame(run)
+ run=0
+ motion.stopForward()
+ motion.controls(false)
+}
+function jump(x,program=false){
+ fromButton=program
+ if(program)xprev=-1
+ window.scrollTo({top:Math.round(pixels(x)),behavior:'instant'})
+ render()
+}
+function runTo(end){
+ const start=Math.min(xprev,2)
+ const duration=Math.abs(end-start)*4850
+ const deadline=performance.now()+6500
+ const forward=end===2&&motion.startForward()
+ let began
+ function tick(now){
+  if(!motion.enabled()||(!motion.ready()&&now>=deadline)){
+   stopRun();jump(end,true);return
+  }
+  if(!motion.ready()){run=requestAnimationFrame(tick);return}
+  began??=now
+  const time=forward?motion.progress():null
+  if(time!==null){
+   jump(1+time)
+   if(time>=1)stopRun()
+   else if(now>deadline){
+    stopRun()
+    jump(end,true)
+   }else run=requestAnimationFrame(tick)
+   return
+  }
+  const t=duration?clamp((now-began)/duration):1
+  jump(start+(end-start)*t)
+  if(t<1)run=requestAnimationFrame(tick)
+  else stopRun()
+ }
+ run=requestAnimationFrame(tick)
+ motion.controls(true)
+}
+function go(i,viaControl=false){
  if(i<0||i>last)return
- closeDialog();const viaMath=Math.ceil((i+(slides[i].kind==='page'?.85:.0001))*step)
- fromButton=true;xprev=-1;window.scrollTo({top:i?viaMath:0,behavior:'instant'});render()
+ const pause=viaControl&&run&&current===1&&i===2
+ stopRun()
+ if(pause)return
+ closeDialog()
+ if(viaControl&&motion.enabled()){
+  if(current===1&&i===2)return runTo(2)
+  if((current===2&&i===1)||(current===1&&i===0&&xprev>1.01))return runTo(1)
+ }
+ jump(i+(slides[i].kind==='page'?.85:0),true)
 }
 function layout(){
- const old=current
+ const old=current<0?0:position(scrollY)
  step=Math.max(270,Math.round(window.innerHeight*.72))
- track.style.height=(step*last+innerHeight+3)+'px'
- if(old>=0){const frac=xprev-old;window.scrollTo(0,Math.round(step*(old+frac)))}
+ takeStep=motion.enabled()?Math.max(540,Math.round(innerHeight*1.7)):step
+ track.style.height=(pixels(last)+innerHeight+3)+'px'
+ if(current<0&&entry>0)return go(entry)
+ if(current>=0)window.scrollTo(0,Math.round(pixels(old)))
  xprev=-1;render()
 }
+function resetMotion(){
+ stopRun()
+ layout()
+ motion.controls(false)
+}
+reduced.addEventListener('change',resetMotion)
+addEventListener('wheel',stopRun,{passive:true})
+addEventListener('touchstart',e=>{if(!e.target.closest('.watch'))stopRun()},{passive:true})
+addEventListener('touchmove',stopRun,{passive:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRun()})
 let queued=false
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}},{passive:true})
 addEventListener('resize',layout)
@@ -181,7 +258,7 @@ document.addEventListener('click',async e=>{
  const el=e.target.closest('button,a');if(!el)return
  const d=el.dataset
  if(el.classList.contains('logo')){e.preventDefault();go(0)}
- if(d.go)go(d.go==='start'?0:current+(d.go==='next'?1:-1))
+ if(d.go)go(d.go==='start'?0:current+(d.go==='next'?1:-1),d.go!=='start')
  if(d.to)go(find(d.to))
  if(d.dialog)dialog(d.dialog)
  if('close'in d)closeDialog()
@@ -201,9 +278,9 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey||$('dialog[open]')||e.target.matches('input,textarea,select')||e.key===' '&&e.target.matches('button'))return
  const to={ArrowLeft:current-1,ArrowUp:current-1,ArrowDown:current+1,ArrowRight:current+1,PageDown:current+1,PageUp:current-1,' ':current+(e.shiftKey?-1:1),Home:0,End:last}[e.key]
- if(Number.isInteger(to)){e.preventDefault();go(to)}
+ if(Number.isInteger(to)){e.preventDefault();if(!e.repeat||!run)go(to,!['Home','End'].includes(e.key))}
 })
 history.scrollRestoration='manual'
 const entry=find(location.hash.slice(1))
-layout();if(entry>0)go(entry)
+layout()
 addEventListener('hashchange',()=>{const n=find(location.hash.slice(1));if(n>=0)go(n)})
