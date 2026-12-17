@@ -23,9 +23,9 @@ const header=`<!doctype html>
 <meta property="og:url" content="${siteOrigin}/">
 <meta property="og:title" content="Новицкий. Интеллектуальная ручная работа.">
 <meta property="og:description" content="Зачем вам дом? Проживите обычный вторник за городом и соберите пожелания к будущему дому вместе с Александром Новицким.">
-<meta property="og:image" content="${siteOrigin}/dom/art/master-workshop.webp">
+<meta property="og:image" content="${siteOrigin}/dom/art/master-workshop.webp?v=3">
 <link rel="icon" href="./brand/logo.svg" type="image/svg+xml">
-<link rel="preload" href="./dom/art/master-workshop.webp" as="image" fetchpriority="high">
+<link rel="preload" href="./dom/art/master-workshop.webp?v=3" as="image" fetchpriority="high">
 <link rel="preload" href="./dom/art/Lora_400Regular.woff" type="font/woff" crossorigin as="font">
 <link rel="stylesheet" href="./dom/style.css">
 <link rel="stylesheet" href="./dom/contact.css">
@@ -86,7 +86,7 @@ function sheet(file){
    <figcaption><div><span class="tag">${file==='plan'?'План 01':'Узел '+two(k+1)}</span><h4>${s.title}</h4></div>
     <button type="button" class="round" data-zoom aria-label="Увеличить чертёж «${s.title}»">${icon('zoom')}</button>
    </figcaption>
-   <button type="button" class="plate" data-zoom aria-label="Открыть чертёж «${s.title}» на весь экран"><img src="./dom/art/${s.file}.svg" width="800" height="560" loading="lazy" alt="${s.alt}"></button>
+   <button type="button" class="plate" data-zoom aria-label="Открыть чертёж «${s.title}» на весь экран"><img src="./dom/art/${s.file}.svg?v=3" width="800" height="560" loading="lazy" alt="${s.alt}"></button>
    <ol class="legend">${s.labels.map((txt,i)=>`<li><span>${i+1}</span>${txt}</li>`).join('')}</ol>
    <div class="meta"><p>${s.note}</p>${s.refs.map(ref=>`<a target="_blank" rel="noopener noreferrer" href="${references[ref][1]}">${references[ref][0]} ${icon('link')}</a>`).join('')}</div>
   </figure>
@@ -119,7 +119,7 @@ function chapter(c,i){
  const title=c.href?`<a href="${c.href}">${c.title}</a>`:c.title
  return `<section class="chapter" id="${c.slug}">
   <header class="chapterHead">
-   <img src="./dom/art/${c.img}.webp" width="1672" height="941" alt="${c.alt}" loading="lazy">
+   <img src="./dom/art/${c.img}.webp?v=3" width="1672" height="941" alt="${c.alt}" loading="lazy">
    <div class="wrap coverTitle">
     <span class="tag line">Глава ${two(i+1)} / 05</span>
     <h2>${title}</h2>
@@ -150,7 +150,7 @@ const html=header+`
 <main id="nachalo">
  <div id="chertezh">
   <header class="chapterHead">
-   <img src="./dom/art/master-workshop.webp" alt="Деревянная фигурка Александра за чертежом дома в мастерской" width="1672" height="941" fetchpriority="high">
+   <img src="./dom/art/master-workshop.webp?v=3" alt="Александр Новицкий за верстаком в мастерской. Перед ним чертёж, у окна деревянный макет каркаса дома." width="1672" height="941" fetchpriority="high">
    <div class="wrap coverTitle">
     <span class="tag line">Каркасные дома</span>
     <h1>Дом для жизни.<br>С расчётом на&nbsp;годы.</h1>
@@ -172,7 +172,7 @@ const html=header+`
 <dialog class="drawer" id="contents" aria-labelledby="indexTitle">
  <div class="inner"><div class="dialogTop"><h2 id="indexTitle">Главы</h2>${close}</div>
  <a class="homeGo" href="#nachalo">К началу ${icon('up')}</a>
- ${chapters.map((c,i)=>`<a href="${chapterLink(c)}" class="entry"><img alt="" src="./dom/art/${c.img}.webp" width="86" height="66" loading="lazy"><div><small>Глава ${two(i+1)}</small>${c.title}</div>${icon(c.href?'open':'down')}</a>`).join('')}
+ ${chapters.map((c,i)=>`<a href="${chapterLink(c)}" class="entry"><img alt="" src="./dom/art/${c.img}.webp?v=3" width="86" height="66" loading="lazy"><div><small>Глава ${two(i+1)}</small>${c.title}</div>${icon(c.href?'open':'down')}</a>`).join('')}
  <a class="link" href="/zachem-vam-dom.html#myhome">${icon('save')} Мой будущий дом</a>
  <button class="link" data-dialog="questions">${icon('save')} Мои вопросы</button>
  </div></dialog>

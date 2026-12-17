@@ -43,7 +43,7 @@ function option(el,key,parent){
 }
 wishes.forEach(([name,desc],i)=>{
   const el=make('button','wish')
-  el.innerHTML='<img loading="lazy" alt="" width="584" src="/dom/art/purpose/wish-'+(i+1)+'.webp"><span class="round"></span>'
+  el.innerHTML='<img loading="lazy" alt="" width="584" src="/dom/art/purpose/wish-'+(i+1)+'.webp?v=3"><span class="round"></span>'
   el.append(make('strong','',name),make('span','desc',desc))
   option(el,'w'+i,'wishes')
 })

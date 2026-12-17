@@ -23,7 +23,7 @@ function initialize(){
  el('furniture').checked=el('labels').checked=true
 }
 el('variants').innerHTML=variants.map(v=>`<button data-variant="${v.id}">${v.name}</button>`).join('')
-el('wishes').innerHTML=wishes.map((name,i)=>`<button data-wish="${i}"><img src="/dom/art/purpose/wish-${i+1}.webp" alt="" width="62" height="62">${name}</button>`).join('')
+el('wishes').innerHTML=wishes.map((name,i)=>`<button data-wish="${i}"><img src="/dom/art/purpose/wish-${i+1}.webp?v=3" alt="" width="62" height="62">${name}</button>`).join('')
 el('routine').innerHTML=day.map(({time,title,options},i)=>`<label><b>${time}</b><span>${title}</span><select data-hour="${i}" aria-label="${time} · ${title}"><option value="-1">Пока не выбрано</option>${options.map((name,n)=>`<option value="${n}">${name}</option>`).join('')}</select></label>`).join('')
 const notices=[
  'Вторая спальня наверху. К лестнице ведёт свой проход из холла.',

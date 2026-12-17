@@ -51,7 +51,7 @@ function setupTime({read, choose}) {
     const [time, name, question, alt] = day[i]
     hour.value = i
     hour.setAttribute('aria-valuetext', time + ', ' + name)
-    picture.src = '/dom/art/purpose/day-' + (i + 1) + '.webp'
+    picture.src = '/dom/art/purpose/day-' + (i + 1) + '.webp?v=3'
     picture.alt = alt
     byId('clock').textContent = time
     byId('dayname').textContent = name
@@ -101,7 +101,7 @@ function setupTime({read, choose}) {
     if (i === active) return
     active = i
     const [age, , title, narrative, alt] = years[i]
-    agePic.src = '/dom/art/purpose/years-' + age + '.webp' + (age ? '?v=2' : '')
+    agePic.src = '/dom/art/purpose/years-' + age + '.webp?v=3'
     agePic.alt = alt
     byId('yhead').textContent = title
     byId('ytext').textContent = narrative

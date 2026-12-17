@@ -1,7 +1,7 @@
 ;(function(){
 'use strict'
 const {item,defs}=window.PlanObjects
-const dark='#393630', thin='#71665a', copper='#a84423', leaf='#627564'
+const dark='#3a2c25', thin='#6a4b39', copper='#ae3c19', leaf='#627564'
 const rect=(x,y,w,h,fill,r=0,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`
 const line=(x,y,X,Y,color=dark,sw=1,more='')=>`<path d="M${x} ${y}L${X} ${Y}" fill="none" stroke="${color}" stroke-width="${sw}" ${more}/>`
 const dot=(x,y,r,color,more='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" ${more}/>`
@@ -9,16 +9,16 @@ const txt=(x,y,text,size=13,color=dark,more='')=>`<text x="${x}" y="${y}" text-a
 const transform=(x,y,rot,child)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${child}</g>`
 const many=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
 const floorDefs=`<pattern id="boards" width="137" height="40" patternUnits="userSpaceOnUse">
-<path d="M0 0H137 M0 10H137M0 20H137M0 30H137M0 40H137M19 0v10M69 10v10M12 20v10M104 30v10" fill="none" stroke="#ad886d" stroke-opacity=".32" stroke-width=".65"/>
-<path d="M26 4h72M36 7h78M90 16h37M25 22h55M65 26h56M17 35h47" stroke="#d3a778" opacity=".28" stroke-width=".6"/></pattern>
+<path d="M0 0H137 M0 10H137M0 20H137M0 30H137M0 40H137M19 0v10M69 10v10M12 20v10M104 30v10" fill="none" stroke="#bd7740" stroke-opacity=".32" stroke-width=".65"/>
+<path d="M26 4h72M36 7h78M90 16h37M25 22h55M65 26h56M17 35h47" stroke="#dda858" opacity=".28" stroke-width=".6"/></pattern>
 <pattern id="tiles" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#a9b1a8" stroke-width="1.2"/></pattern>
-<pattern id="deck" width="9" height="100" patternUnits="userSpaceOnUse"><rect width="9" height="100" fill="#d7b38c"/><path d="M1 0V100" stroke="#b6906f" stroke-width=".9"/></pattern>
-<pattern id="lawn" width="36" height="27" patternUnits="userSpaceOnUse"><path d="M5 8l2 3 2-4M27 20l2 3 1-3" stroke="#9faa82" stroke-width="1" fill="none" opacity=".54"/></pattern>`
+<pattern id="deck" width="9" height="100" patternUnits="userSpaceOnUse"><rect width="9" height="100" fill="#e5aa6d"/><path d="M1 0V100" stroke="#b8713b" stroke-width=".9"/></pattern>
+<pattern id="lawn" width="36" height="27" patternUnits="userSpaceOnUse"><path d="M5 8l2 3 2-4M27 20l2 3 1-3" stroke="#77934e" stroke-width="1" fill="none" opacity=".54"/></pattern>`
 function dinner(cx,cy,seats,round){
  let out=''
  const seat=(x,y,a)=>transform(x,y,a,
-  rect(-10,-10,20,22,'#c49767',5,'stroke="#846c54"')+rect(-9,-6,18,18,'#f6e7ce',4,'stroke="#aa8b65"'))
- const wood='fill="url(#po-oak)" stroke="#957046" stroke-width="1.2"'
+  rect(-10,-10,20,22,'#d38b45',5,'stroke="#844b2c"')+rect(-9,-6,18,18,'#ffedc0',4,'stroke="#ad693d"'))
+ const wood='fill="url(#po-oak)" stroke="#975127" stroke-width="1.2"'
  if(round){
   const r=seats===8?40:seats===6?34:29
   out+=many(seats,i=>transform(0,0,i*360/seats,seat(0,-r-8,0)))+`<circle r="${r}" ${wood}/>`
@@ -69,7 +69,7 @@ function draw(m,opts={}){
  for(const r of list){
   const {x,y,width:rw,height:rh,id}=r
   const tile=['bath','entry'].includes(id)
-  paint.push(rect(x,y,rw,rh,id==='bath'?'#dce3dc':id==='entry'?'#ede6d9':id==='flex'&&shop?'#ead6b8':id==='main'||id==='second'?'#f1e6d7':'#f6e9d3')+rect(x,y,rw,rh,tile?'url(#tiles)':'url(#boards)'))
+  paint.push(rect(x,y,rw,rh,id==='bath'?'#cde3e3':id==='entry'?'#ede1cc':id==='flex'&&shop?'#f4d3a0':id==='main'||id==='second'?'#f3e3c9':'#f9e3bc')+rect(x,y,rw,rh,tile?'url(#tiles)':'url(#boards)'))
   if(highlight===id)paint.push(rect(x+2,y+2,rw-4,rh-4,'#e6ae5d',0,'fill-opacity=".18" stroke="#b64b25" stroke-width="3"'))
   if(!mini)hits.push(`<g data-room="${id}" tabindex="0" role="button" aria-label="${r.name}, ${window.Planner.area(r.area)}">${rect(x+2,y+2,rw-4,rh-4,'#ffffff',0,'fill-opacity="0" pointer-events="all"')}</g>`)
  }
@@ -112,7 +112,7 @@ function draw(m,opts={}){
   plate(536,34,'Холл','upper',true)
  }else{
   // The garden remains outside the measured footprint, even with a roof.
-  paint.unshift(rect(-6,-116,612,119,'#e4e8d6',4)+rect(-6,-116,612,119,'url(#lawn)'))
+  paint.unshift(rect(-6,-116,612,119,'#d1dfaa',4)+rect(-6,-116,612,119,'url(#lawn)'))
   if(m.deck){
    const x=218-m.deckWidth*.58
    paint.push(rect(x,-106,m.deckWidth,104,'url(#deck)',1,'stroke="#ad855f" stroke-width="2"'))
@@ -122,7 +122,7 @@ function draw(m,opts={}){
    add('chair',x+m.deckWidth-46,-69,34,36,90)
    plate(220,-85,t[0]===2?'Крытая терраса':'Терраса','yard',true)
   }else{
-   paint.push(many(4,i=>rect(198,-111+27*i,43,21,'#f7f5ea',3,'stroke="#c7c9ac"')))
+   paint.push(many(4,i=>rect(198,-111+27*i,43,21,'#f7f5ea',3,'stroke="#b8ae84"')))
    plate(144,-60,'В сад','yard',true)
   }
   if(w[1]){add('play',9,-105,62,59);add('bike',13,-41,60,31)}

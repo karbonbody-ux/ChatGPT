@@ -2,16 +2,17 @@
   'use strict';
 
   // Local drawings use the scale of the plan (a metre is about 50 units).
-  const ink = '#675e53', metal = '#485251', tin = '#a7b0aa', clay = '#bb7453',
-    cream = '#fffbef', sand = '#ebe0cb', thread = '#b8a98e', wood = '#a8815a',
-    sage = '#859682', pine = '#476253', straw = '#d3ab62', white = '#fffef8',
+  const ink = '#563e31', metal = '#324852', tin = '#9db5b5', clay = '#cd6330',
+    cream = '#fffbef', sand = '#f0d7ad', thread = '#ae8662', wood = '#a56336',
+    sage = '#629188', pine = '#34584e', straw = '#e6a442', white = '#fffef8',
     oak = 'url(#po-oak)', linen = 'url(#po-linen)', glaze = 'url(#po-glaze)',
     leaf = 'url(#po-leaf)', stone = 'url(#po-stone)', none = 'none';
   const grad = (name, a, b, c) => '<linearGradient id="po-' + name + '" x2="26%" y2="100%">' +
     '<stop stop-color="' + a + '"/><stop offset=".72" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient>';
-  const defs = grad('oak', '#ebcd9e', '#dcb584', '#c79a6c') +
-    grad('linen', '#fffdf3', '#f4ecdb', '#e2d2b8') + grad('leaf', '#9eb398', '#708c76', '#486955') +
-    grad('glaze', '#e1ebe6', '#f6faf6', '#d2ded9') + grad('stone', '#f4eddf', '#eae2d5', '#d6cdbc');
+  const defs = grad('denim', '#6a90a2', '#41647e', '#294852') +
+    grad('oak', '#ffda92', '#edb772', '#c28048') +
+    grad('linen', '#fff9e7', '#ffe8c2', '#dfbf8b') + grad('leaf', '#a9c374', '#61915c', '#305c48') +
+    grad('glaze', '#d6edee', '#f6fcf4', '#b0cfce') + grad('stone', '#f4eddf', '#eae2d5', '#d6cdbc');
   const n = v => Math.round(v * 1000) / 1000;
   const paint = (f, s, t) => ' fill="' + f + '" stroke="' + s + '" stroke-width="' + n(t) + '"/>';
   const r = (x,y,w,h,rad,f,s=ink,t=.95) => '<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(w)+'" height="'+n(h)+'" rx="'+n(rad)+'"'+paint(f,s,t);
@@ -57,11 +58,11 @@
 
   function seat(w,sofa) {
     const k = sofa?3:1, padding = sofa?10:9;
-    return panel(w,47,sofa?sand:sage,6,sofa?thread:pine)+
-      many(k,i=>{const d=(w-padding*2)/k;return cushion(padding+(i+.5)*d-.45,26,d-.7,32,0,sofa?linen:'#adbaa4',sofa?thread:pine)})+
-      many(2,i=>cushion(i?w-6:5,24,7.6,39,0,sofa?linen:leaf,sofa?thread:pine))+
-      many(k,i=>{const d=(w-15)/k;return cushion(7+(i+.5)*d,8,d-1,11,0,sofa?linen:leaf,sofa?thread:pine)})+
-      (sofa?cushion(19,17,16,15,-18,sage,pine)+cushion(31,19,13,13,11,clay,wood)+cushion(w-22,18,18,15,17,'#d1a25d',wood):
+    return panel(w,47,sofa?sand:sage,6,sofa?metal:pine)+
+      many(k,i=>{const d=(w-padding*2)/k;return cushion(padding+(i+.5)*d-.45,26,d-.7,32,0,sofa?'url(#po-denim)':'#63919c',sofa?metal:pine)})+
+      many(2,i=>cushion(i?w-6:5,24,7.6,39,0,sofa?'url(#po-denim)':leaf,sofa?metal:pine))+
+      many(k,i=>{const d=(w-15)/k;return cushion(7+(i+.5)*d,8,d-1,11,0,sofa?'url(#po-denim)':leaf,sofa?metal:pine)})+
+      (sofa?cushion(19,17,16,15,-18,sage,pine)+cushion(31,19,13,13,11,clay,wood)+cushion(w-22,18,18,15,17,'#e5943e',wood):
         cushion(w/2,15,19,10,5,linen));
   }
   const objects = Object.create(null);
@@ -69,7 +70,7 @@
   add('double',82,105,bed(82,false));
   add('single',47,105,bed(47,true));
   add('baby',35,65,panel(35,65,oak,3,wood)+r(4,4,26,56,3,linen,thread)+
-    r(5,26,24,31,2,'#ccdac8',sage)+r(5,24,24,7,2,cream,thread)+
+    r(5,26,24,31,2,'#88a6a2',sage)+r(5,24,24,7,2,cream,thread)+
     many(8,i=>l(6+i*3.1,2,6+i*3.1,4,wood))+
     many(2,i=>many(15,j=>l(1.6+i*29,6+j*3.7,3.6+i*29,6+j*3.7,wood,.8)))+
     g(21,18,19,c(-3,-3,2,oak,wood)+c(3,-3,2,oak,wood)+e(0,5,3.6,4.6,oak,wood)+c(0,0,4,oak,wood)+c(0,1,1.5,cream)+c(0,.6,.7,ink)));
@@ -78,7 +79,7 @@
   add('chair',43,47,seat(43,false));
   add('rug',110,77,
     many(2,i=>many(23,j=>l(2+i*101,5+3*j,7+i*101,5+3*j,thread,.85)))+
-    r(5,1.5,100,74,1,'#e8dcc4','#cdbd9d',.7)+r(9,5,92,67,1,none,'#f8f0dc',1.2)+
+    r(5,1.5,100,74,1,'#afd0be','#668c7b',.7)+r(9,5,92,67,1,none,'#f8f0dc',1.2)+
     dim(many(4,i=>many(3,j=>g(22+i*22,18+j*20,0,p('M-9 0 0-8 9 0 0 8Z M-4 0 0-3 4 0 0 3Z',none,wood,.9)))),.37));
   add('coffee',51,32,dim(e(26,17.2,24,14,ink))+e(25,15.5,24,14,oak,wood,1)+
     e(25,15.5,22.2,12.3,none,cream,.65)+grain(10,5,30,19)+book(19,15,-7,sage)+book(20,14,9,linen)+cup(35,17));
@@ -157,7 +158,7 @@
     g(23,8,13,p('M-4 3L1-4 5 3Z',sage,pine,.65))+
     c(33,12,5.8,cream,wood)+p('M28 10Q34 10 33 17M31 7Q37 8 37 14',none,clay,1.7));
   add('tree',130,130,g(65,65,0,
-    dim(c(3,5,54,pine),.14)+c(0,0,48,'#779371',pine,.75)+
+    dim(c(3,5,54,pine),.14)+c(0,0,48,'#759653',pine,.75)+
     many(14,i=>g(0,0,i*360/14,c(0,-43,16+i%4,i%2?'#8b9f79':'#9eb589',pine,.65)))+
     many(22,i=>g(0,0,i*137.5,g(0,-Math.sqrt(i)*9.8,0,
       p('M0 6Q-15 1-10-10Q2-9 0 6Q0-7 11-8Q13 3 0 6',i%3===0?'#c6ca8c':i%3===1?'#78966f':'#9fb67b',pine,.5)+
